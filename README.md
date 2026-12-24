@@ -66,6 +66,7 @@ OPC_PROVIDER=gateway .venv/bin/python -m onedept.web
 | `scenes/dev`, `e1/dev` | 开发用的合成场景与上报条目（不是正式测试集） |
 | `decks/` | 演示卡组：`formal-20261224`（平台预跑）、`offline-d013`（统计模式） |
 | `contracts/` | 设备清单、事件格式等数据约定 |
+| `tools/video` | 演示视频脚本：平台语音合成批处理、第 2 镜录制（假麦克风经页面上报）、成片拼接与自检 |
 | `docs/开发命令与记录.md` | 开发命令和各轮改动记录 |
 
 ## 测试结果（合成题，非官方）
@@ -89,4 +90,5 @@ OPC_PROVIDER=gateway .venv/bin/python -m onedept.web
 - 开发工具只用 Claude Code，未用 Codex。
 - 开发、评审、验收、保留集与埋点场景编写，由彼此独立的 Claude Code 会话完成。评审与验收不是人工评审。
 - 参赛者本人的工作：定产品要求与方案，报名实名，开通平台 Key，定模型与花费。
+- 演示视频的旁白与第 2 镜的工人口述，由平台语音合成模型 qwen3-tts-flash-realtime 合成，画面上已标明 AI 合成。第 2 镜的语音转写与建单是真实的平台调用。
 - Python 依赖见 `requirements.txt`，各自遵循其开源许可。

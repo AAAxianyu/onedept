@@ -139,7 +139,8 @@ def _iso(x: dt.datetime | None) -> str | None:
     return store.to_iso(x) if x else None
 
 
-def create_app(db_path: str | None = None, provider: Provider | None = None) -> FastAPI:
+def create_app(db_path: str | None = None, provider: Provider | None = None, run_id: str | None = None) -> FastAPI:
+    """run_id：本进程调用日志里的运行编号（缺省 adhoc-随机）；录演示片段时指定，便于在日志里对上（D-028）。"""
     app = FastAPI(title="一人设备部 · 车间时间线", version="0.1.0")
     db = DB(db_path or str(config.DATA_DIR / "onedept.db"))
     fac = load_factory()
@@ -147,7 +148,7 @@ def create_app(db_path: str | None = None, provider: Provider | None = None) -> 
 
     def prov() -> Provider:
         if state["provider"] is None:
-            state["provider"] = get_provider()
+            state["provider"] = get_provider(run_id=run_id)
         return state["provider"]
 
     app.state.db = db

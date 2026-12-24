@@ -2,3 +2,5 @@
 python-pptx==1.0.2
 defusedxml
 # PPT 生成用 Node：cd tools/deck && npm install --registry=https://registry.npmmirror.com（pptxgenjs 3.12）
+# 视频配音（D-028）：tools/video/tts_lines.py 走平台 WebSocket 实时语音合成；测试里起本地假 WebSocket 服务
+websockets==17.4

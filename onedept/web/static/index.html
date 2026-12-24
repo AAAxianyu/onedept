@@ -3,7 +3,15 @@
 <style>body{font-family:-apple-system,"PingFang SC",sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#222}
 h1{font-size:20px}.note{color:#a15c00;font-size:13px}textarea{width:100%;height:60px}table{border-collapse:collapse;width:100%;font-size:13px}
 td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}.hi{color:#c00;font-weight:600}
-#voice{margin:8px 0;font-size:14px}#voice button,#voice label{margin-right:10px}.tag{font-size:11px;color:#245;background:#e6eef8;border-radius:3px;padding:0 4px}</style></head>
+#voice{margin:8px 0;font-size:14px}#voice button,#voice label{margin-right:10px}.tag{font-size:11px;color:#245;background:#e6eef8;border-radius:3px;padding:0 4px}
+/* 路演模式（?pitch=1，D-028）：1280×720 录屏与投屏用。字号放大；「选择音频文件」显示成文字按钮（无头浏览器的原生按钮只有英文）；内容不变 */
+body.pitch{max-width:1220px;margin:10px auto;font-size:20px}.pitch h1{font-size:30px;margin:6px 0}.pitch h1 small{display:none}
+.pitch .note{font-size:17px}.pitch textarea{font-size:20px;height:56px}.pitch input,.pitch button{font-size:20px}
+.pitch #voice{font-size:22px}.pitch #voice button{font-size:24px;padding:4px 14px}.pitch #q{font-size:24px;font-weight:600;min-height:34px}
+.pitch h2{font-size:24px;margin:10px 0 4px}.pitch table{font-size:19px}.pitch td,.pitch th{padding:6px 8px}.pitch .tag{font-size:16px}
+.pitch td:not(:last-child),.pitch th:not(:last-child){white-space:nowrap}
+.pitch #voice label{display:inline-block;border:1px solid #767676;border-radius:3px;background:#efefef;padding:4px 14px;cursor:pointer}
+.pitch #voice label:has(#af:disabled){opacity:.5;cursor:default}.pitch #af{position:absolute;left:-9999px}</style></head>
 <body><h1>一人设备部 · 车间时间线 <small>（M1 控制台，时间机器单页在 M3）</small></h1>
 <p class="note" id="prov"></p>
 <form id="f"><textarea id="t" placeholder="口述或打字：比如「3号注塑机液压漏油，停了」"></textarea>
@@ -15,6 +23,7 @@ td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}.hi{color:#c0
 <span class="note" id="vhint"></span></div>
 <p id="q"></p><h2>异常单</h2><table id="tb"><thead><tr><th>编号</th><th>时间</th><th>设备</th><th>部件</th><th>大类</th><th>紧急度</th><th>原文</th></tr></thead><tbody></tbody></table>
 <script>
+if(new URLSearchParams(location.search).get('pitch')==='1')document.body.classList.add('pitch');
 const $=s=>document.querySelector(s);let draft=null;
 async function j(u,o){const r=await fetch(u,o);let d={};try{d=await r.json()}catch(_){}
  if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:('HTTP '+r.status));return d}
@@ -30,7 +39,7 @@ window.__voice={last:null};
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 async function load(){const h=await j('/api/health');$('#prov').textContent=(h.badge?h.badge+' · ':'')+h.platform_note;
  if(h.provider==='offline'){$('#rec').hidden=true;$('#af').disabled=true;$('#vhint').textContent='统计模式：语音上报不可用，请用文字上报。'}
- const ts=await j('/api/tickets');$('#tb tbody').innerHTML=ts.reverse().map(t=>`<tr><td>${t.id}</td><td>${t.reported_at.slice(5,16)}</td><td>${t.equipment||'待补充'}</td><td>${t.component||''}</td><td>${t.fault_category||''}</td><td class="${t.urgency=='high'?'hi':''}">${t.urgency}${t.safety_hit?'（安全）':''}</td><td>${t.source=='voice'?'<span class="tag">语音转写</span> ':''}${esc(t.text)}</td></tr>`).join('')}
+ const ts=await j('/api/tickets');$('#tb tbody').innerHTML=ts.reverse().map(t=>`<tr><td>${t.id}</td><td>${t.reported_at.slice(5,16).replace('T',' ')}</td><td>${t.equipment||'待补充'}</td><td>${t.component||''}</td><td>${t.fault_category||''}</td><td class="${t.urgency=='high'?'hi':''}">${t.urgency}${t.safety_hit?'（安全）':''}</td><td>${t.source=='voice'?'<span class="tag">语音转写</span> ':''}${esc(t.text)}</td></tr>`).join('')}
 function show(d,voice){const v=voice?'（语音转写：「'+voice+'」）':'';
  if(d.status=='need_followup'){draft=d.draft_id;$('#q').textContent='追问：'+d.question+v;$('#t').focus()}
  else{draft=null;$('#q').textContent='已建单 '+d.ticket.id+v}}
