@@ -1,0 +1,5 @@
+{"night": 1, "drops": [{"index": 1, "cause_type": "shift", "cause_key": "A", "reason": "duplicate"}]}
+{"night": 14, "drops": [{"index": 2, "cause_type": "other", "cause_key": "IM-02 液压与取件异常聚集", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "液压与取件异常聚集", "moved": ["IM-02"]}}]}
+{"night": 15, "drops": [{"index": 1, "cause_type": "other", "cause_key": "IM-02取件吸尘装置故障", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "取件吸尘装置故障", "moved": ["IM-02"]}}]}
+{"night": 17, "drops": [{"index": 2, "cause_type": "other", "cause_key": "IM-02 近期多模式故障上升", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "近期多模式故障上升", "moved": ["IM-02"]}}]}
+{"night": 28, "drops": [{"index": 2, "cause_type": "other", "cause_key": "2027-02-06 13:00（早班）前后 CNC-03 与 WR-01 异常增多", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "2027-02-06 13:00（早班）前后 与 异常增多", "moved": ["CNC-03", "WR-01"]}}]}

@@ -1,0 +1,16 @@
+{
+ "decks": [
+  {
+   "deck_id": "offline-d013",
+   "provider": "offline",
+   "created": "2026-12-16T07:42:15",
+   "cards": 5
+  },
+  {
+   "deck_id": "formal-20261224",
+   "provider": "gateway",
+   "created": "2026-12-23T10:00:46",
+   "cards": 4
+  }
+ ]
+}

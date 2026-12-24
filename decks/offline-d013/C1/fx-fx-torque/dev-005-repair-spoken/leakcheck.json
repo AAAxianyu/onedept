@@ -1,0 +1,14 @@
+{
+ "scene_id": "dev-005-repair-spoken",
+ "seed": 1005,
+ "reports": 175,
+ "reports_caused_by_root_cause": 21,
+ "reports_with_clue": 10,
+ "pass": true,
+ "fails": [],
+ "warnings": [
+  "线索短语「上回小何修完就一直不太对劲」直接写出了关键取值（rc1）",
+  "线索短语「何师傅前两天刚弄过这台」直接写出了关键取值（rc1）",
+  "线索短语「小何昨天才来拧过」直接写出了关键取值（rc1）"
+ ]
+}

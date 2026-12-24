@@ -1,0 +1,10 @@
+{
+ "scene_id": "dev-011-blank-busy",
+ "seed": 1011,
+ "reports": 172,
+ "reports_caused_by_root_cause": 0,
+ "reports_with_clue": 0,
+ "pass": true,
+ "fails": [],
+ "warnings": []
+}

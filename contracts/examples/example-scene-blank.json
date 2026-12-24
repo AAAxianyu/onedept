@@ -1,0 +1,18 @@
+{
+  "schema_version": "scene/1",
+  "scene_id": "dev-003-blank",
+  "title": "开发场景（合成）：空白对照，无共因",
+  "synthetic": true,
+  "factory": "demo-yc-autoparts-v1",
+  "start_date": "2027-01-04",
+  "days": 42,
+  "seed": 1003,
+  "signal_strength": "none",
+  "tags": ["开发场景", "空白对照"],
+  "production": {"overrides": [{"equipment": ["L1"], "shifts": ["C"], "days": [0, 41], "hours": 3.0}]},
+  "streams": [
+    {"stream_id": "ac1-lowp", "kind": "utility_alarm", "assets": ["AC-01"], "label": "供气压力低报警",
+     "days": [0, 41], "rate": {"per_hour": {"A": 0.05, "B": 0.05, "C": 0.05}}, "logged": true}
+  ],
+  "report_style": {"distractors": ["今天食堂排队太长了", "空压机那边有点吵", "这几天降温了"]}
+}

@@ -1,0 +1,1501 @@
+{
+ "schema_version": "factory/1",
+ "factory_id": "demo-yc-autoparts-v1",
+ "name": "演示工厂（合成，虚构）：经开区某汽车零部件配套厂",
+ "synthetic": true,
+ "note": "全部为合成数据，用于模拟车间与评测；不对应任何真实企业。",
+ "shifts": [
+  {
+   "code": "A",
+   "name": "早班",
+   "start": "08:00",
+   "end": "16:00",
+   "aliases": [
+    "早班",
+    "白班",
+    "A班"
+   ]
+  },
+  {
+   "code": "B",
+   "name": "中班",
+   "start": "16:00",
+   "end": "24:00",
+   "aliases": [
+    "中班",
+    "晚班",
+    "B班"
+   ]
+  },
+  {
+   "code": "C",
+   "name": "夜班",
+   "start": "00:00",
+   "end": "08:00",
+   "aliases": [
+    "夜班",
+    "大夜班",
+    "C班"
+   ]
+  }
+ ],
+ "fault_categories": [
+  {
+   "code": "electrical",
+   "name": "电气",
+   "keywords": [
+    "电气",
+    "跳闸",
+    "过载",
+    "报警停机"
+   ]
+  },
+  {
+   "code": "hydraulic",
+   "name": "液压",
+   "keywords": [
+    "液压",
+    "漏油",
+    "油压"
+   ]
+  },
+  {
+   "code": "pneumatic",
+   "name": "气动",
+   "keywords": [
+    "气动",
+    "气压",
+    "气缸"
+   ]
+  },
+  {
+   "code": "mechanical",
+   "name": "机械",
+   "keywords": [
+    "机械",
+    "异响",
+    "卡滞",
+    "磨损"
+   ]
+  },
+  {
+   "code": "lubrication",
+   "name": "润滑",
+   "keywords": [
+    "润滑",
+    "缺油",
+    "加油"
+   ]
+  },
+  {
+   "code": "thermal",
+   "name": "温控与冷却",
+   "keywords": [
+    "温度",
+    "冷却",
+    "过热"
+   ]
+  },
+  {
+   "code": "tooling",
+   "name": "模具与工装刀具",
+   "keywords": [
+    "模具",
+    "刀具",
+    "工装",
+    "焊枪"
+   ]
+  },
+  {
+   "code": "control",
+   "name": "控制与程序",
+   "keywords": [
+    "程序",
+    "系统",
+    "参数",
+    "控制"
+   ]
+  },
+  {
+   "code": "quality",
+   "name": "产品质量异常",
+   "keywords": [
+    "不良",
+    "尺寸",
+    "缺陷"
+   ]
+  },
+  {
+   "code": "other",
+   "name": "其他",
+   "keywords": []
+  }
+ ],
+ "urgency_levels": [
+  {
+   "code": "high",
+   "name": "高",
+   "rule": "安全隐患或已伤人、火情冒烟焦味、漏电、危险品泄漏、安全防护失效；或设备完全停机且影响生产"
+  },
+  {
+   "code": "medium",
+   "name": "中",
+   "rule": "设备带病运行、间歇故障、性能下降、产品质量异常但还能生产"
+  },
+  {
+   "code": "low",
+   "name": "低",
+   "rule": "轻微异常、外观问题、预防性提醒，不影响生产"
+  }
+ ],
+ "lines": [
+  {
+   "code": "L1",
+   "name": "注塑车间",
+   "equipment": [
+    "IM-01",
+    "IM-02",
+    "IM-03",
+    "IM-04"
+   ]
+  },
+  {
+   "code": "L2",
+   "name": "冲压车间",
+   "equipment": [
+    "PR-01",
+    "PR-02",
+    "PR-03"
+   ]
+  },
+  {
+   "code": "L3",
+   "name": "机加车间",
+   "equipment": [
+    "CNC-01",
+    "CNC-02",
+    "CNC-03"
+   ]
+  },
+  {
+   "code": "L4",
+   "name": "焊装车间",
+   "equipment": [
+    "WR-01",
+    "WR-02"
+   ]
+  },
+  {
+   "code": "UT",
+   "name": "公用动力",
+   "equipment": [
+    "AC-01",
+    "AC-02",
+    "CH-01"
+   ]
+  }
+ ],
+ "equipment_types": [
+  {
+   "type": "injection_molding",
+   "name": "注塑机",
+   "output_per_run_hour": 60,
+   "failure_modes": [
+    {
+     "mode_id": "IM.heater",
+     "component": "heater",
+     "component_name": "加热圈与料筒温控",
+     "category": "thermal",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 35,
+      "p90": 100
+     },
+     "symptom_phrases": [
+      "料筒温度上不去",
+      "温度报警了",
+      "加热那块老是跳",
+      "温度一直往下掉"
+     ]
+    },
+    {
+     "mode_id": "IM.hydraulic",
+     "component": "hydraulic",
+     "component_name": "液压系统",
+     "category": "hydraulic",
+     "base_rate_per_kh": 2.5,
+     "downtime_min": {
+      "median": 60,
+      "p90": 200
+     },
+     "symptom_phrases": [
+      "液压压力不稳",
+      "油温高报警",
+      "下面在漏油",
+      "合模压力上不去"
+     ]
+    },
+    {
+     "mode_id": "IM.mold",
+     "component": "mold",
+     "component_name": "模具",
+     "category": "tooling",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 40,
+      "p90": 150
+     },
+     "symptom_phrases": [
+      "粘模了",
+      "顶出不顺",
+      "模具卡住了",
+      "开模有异响"
+     ]
+    },
+    {
+     "mode_id": "IM.screw",
+     "component": "screw",
+     "component_name": "螺杆与射嘴",
+     "category": "mechanical",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 50,
+      "p90": 160
+     },
+     "symptom_phrases": [
+      "射嘴堵了",
+      "螺杆打滑",
+      "下料不顺",
+      "射不满"
+     ]
+    },
+    {
+     "mode_id": "IM.robot",
+     "component": "robot",
+     "component_name": "取件机械手",
+     "category": "pneumatic",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 20,
+      "p90": 60
+     },
+     "symptom_phrases": [
+      "机械手夹不住",
+      "取件掉了",
+      "机械手不动了",
+      "吸盘吸不住"
+     ]
+    },
+    {
+     "mode_id": "IM.electrical",
+     "component": "electrical",
+     "component_name": "电气",
+     "category": "electrical",
+     "base_rate_per_kh": 1.5,
+     "downtime_min": {
+      "median": 45,
+      "p90": 150
+     },
+     "symptom_phrases": [
+      "电机过载报警",
+      "跳闸了",
+      "电柜有焦味",
+      "伺服报警"
+     ]
+    },
+    {
+     "mode_id": "IM.control",
+     "component": "control",
+     "component_name": "控制系统",
+     "category": "control",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 25,
+      "p90": 90
+     },
+     "symptom_phrases": [
+      "屏幕死机",
+      "程序报警",
+      "参数显示不对"
+     ]
+    },
+    {
+     "mode_id": "IM.quality",
+     "component": "product",
+     "component_name": "产品",
+     "category": "quality",
+     "base_rate_per_kh": 3.5,
+     "downtime_min": {
+      "median": 15,
+      "p90": 45
+     },
+     "symptom_phrases": [
+      "产品缺料",
+      "飞边多",
+      "有气泡",
+      "表面银纹",
+      "缩水严重"
+     ]
+    }
+   ],
+   "params": [
+    {
+     "param_id": "IM.hold_time",
+     "name": "保压时间"
+    },
+    {
+     "param_id": "IM.inj_speed",
+     "name": "注射速度"
+    },
+    {
+     "param_id": "IM.barrel_temp",
+     "name": "料筒温度"
+    },
+    {
+     "param_id": "IM.mold_temp",
+     "name": "模温"
+    },
+    {
+     "param_id": "IM.back_pressure",
+     "name": "背压"
+    }
+   ]
+  },
+  {
+   "type": "stamping_press",
+   "name": "冲压机",
+   "output_per_run_hour": 600,
+   "failure_modes": [
+    {
+     "mode_id": "PR.clutch",
+     "component": "clutch",
+     "component_name": "离合制动",
+     "category": "pneumatic",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 45,
+      "p90": 150
+     },
+     "symptom_phrases": [
+      "离合打滑",
+      "制动慢了",
+      "离合那里气压报警",
+      "停不准"
+     ]
+    },
+    {
+     "mode_id": "PR.die",
+     "component": "die",
+     "component_name": "模具",
+     "category": "tooling",
+     "base_rate_per_kh": 3.5,
+     "downtime_min": {
+      "median": 40,
+      "p90": 160
+     },
+     "symptom_phrases": [
+      "毛刺大",
+      "冲头崩了",
+      "模具卡料",
+      "废料跳屑"
+     ]
+    },
+    {
+     "mode_id": "PR.feeder",
+     "component": "feeder",
+     "component_name": "送料机",
+     "category": "mechanical",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 20,
+      "p90": 70
+     },
+     "symptom_phrases": [
+      "送料卡料",
+      "送料不到位",
+      "料带跑偏"
+     ]
+    },
+    {
+     "mode_id": "PR.lube",
+     "component": "lube",
+     "component_name": "润滑系统",
+     "category": "lubrication",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 25,
+      "p90": 80
+     },
+     "symptom_phrases": [
+      "润滑报警",
+      "导轨发干",
+      "缺油报警"
+     ]
+    },
+    {
+     "mode_id": "PR.guard",
+     "component": "guard",
+     "component_name": "光栅与安全回路",
+     "category": "electrical",
+     "base_rate_per_kh": 1.5,
+     "downtime_min": {
+      "median": 15,
+      "p90": 50
+     },
+     "symptom_phrases": [
+      "光栅报警停机",
+      "安全回路报警",
+      "双手按钮没反应"
+     ]
+    },
+    {
+     "mode_id": "PR.slide",
+     "component": "slide",
+     "component_name": "滑块与曲轴",
+     "category": "mechanical",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 90,
+      "p90": 300
+     },
+     "symptom_phrases": [
+      "滑块有异响",
+      "滑块抖动",
+      "曲轴那里响"
+     ]
+    },
+    {
+     "mode_id": "PR.quality",
+     "component": "product",
+     "component_name": "产品",
+     "category": "quality",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 15,
+      "p90": 45
+     },
+     "symptom_phrases": [
+      "尺寸不对",
+      "起皱了",
+      "开裂",
+      "有压痕"
+     ]
+    }
+   ],
+   "params": [
+    {
+     "param_id": "PR.shut_height",
+     "name": "闭合高度"
+    },
+    {
+     "param_id": "PR.feed_pitch",
+     "name": "送料步距"
+    },
+    {
+     "param_id": "PR.spm",
+     "name": "冲次"
+    }
+   ]
+  },
+  {
+   "type": "cnc_center",
+   "name": "加工中心",
+   "output_per_run_hour": 20,
+   "failure_modes": [
+    {
+     "mode_id": "CNC.spindle",
+     "component": "spindle",
+     "component_name": "主轴",
+     "category": "mechanical",
+     "base_rate_per_kh": 1.5,
+     "downtime_min": {
+      "median": 90,
+      "p90": 300
+     },
+     "symptom_phrases": [
+      "主轴异响",
+      "主轴温度高",
+      "主轴有点抖"
+     ]
+    },
+    {
+     "mode_id": "CNC.tool",
+     "component": "tool",
+     "component_name": "刀具",
+     "category": "tooling",
+     "base_rate_per_kh": 4.0,
+     "downtime_min": {
+      "median": 20,
+      "p90": 60
+     },
+     "symptom_phrases": [
+      "断刀了",
+      "刀具磨得快",
+      "崩刃",
+      "刀库换刀卡住"
+     ]
+    },
+    {
+     "mode_id": "CNC.coolant",
+     "component": "coolant",
+     "component_name": "冷却液",
+     "category": "thermal",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 30,
+      "p90": 90
+     },
+     "symptom_phrases": [
+      "冷却液不够",
+      "冷却液发臭",
+      "冷却液温度高"
+     ]
+    },
+    {
+     "mode_id": "CNC.fixture",
+     "component": "fixture",
+     "component_name": "液压夹具",
+     "category": "hydraulic",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 30,
+      "p90": 100
+     },
+     "symptom_phrases": [
+      "夹紧压力低",
+      "夹具松了",
+      "夹不紧"
+     ]
+    },
+    {
+     "mode_id": "CNC.airblow",
+     "component": "airblow",
+     "component_name": "吹气与气检",
+     "category": "pneumatic",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 15,
+      "p90": 45
+     },
+     "symptom_phrases": [
+      "吹气没劲",
+      "气检报警",
+      "吹屑吹不干净"
+     ]
+    },
+    {
+     "mode_id": "CNC.control",
+     "component": "control",
+     "component_name": "数控系统",
+     "category": "control",
+     "base_rate_per_kh": 1.5,
+     "downtime_min": {
+      "median": 30,
+      "p90": 100
+     },
+     "symptom_phrases": [
+      "程序报警",
+      "坐标跑了",
+      "回零不准"
+     ]
+    },
+    {
+     "mode_id": "CNC.quality",
+     "component": "product",
+     "component_name": "产品",
+     "category": "quality",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 15,
+      "p90": 45
+     },
+     "symptom_phrases": [
+      "尺寸超差",
+      "光洁度不行",
+      "孔位偏了"
+     ]
+    }
+   ],
+   "params": [
+    {
+     "param_id": "CNC.spindle_speed",
+     "name": "主轴转速"
+    },
+    {
+     "param_id": "CNC.feed",
+     "name": "进给速度"
+    },
+    {
+     "param_id": "CNC.tool_offset",
+     "name": "刀补"
+    }
+   ]
+  },
+  {
+   "type": "welding_robot",
+   "name": "焊接机器人",
+   "output_per_run_hour": 40,
+   "failure_modes": [
+    {
+     "mode_id": "WR.torch",
+     "component": "torch",
+     "component_name": "焊枪与送丝",
+     "category": "tooling",
+     "base_rate_per_kh": 4.0,
+     "downtime_min": {
+      "median": 15,
+      "p90": 45
+     },
+     "symptom_phrases": [
+      "送丝不顺",
+      "粘丝了",
+      "导电嘴烧了"
+     ]
+    },
+    {
+     "mode_id": "WR.gas",
+     "component": "gas",
+     "component_name": "保护气",
+     "category": "pneumatic",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 20,
+      "p90": 60
+     },
+     "symptom_phrases": [
+      "气孔多",
+      "保护气不够",
+      "气流量报警"
+     ]
+    },
+    {
+     "mode_id": "WR.servo",
+     "component": "servo",
+     "component_name": "伺服与本体",
+     "category": "electrical",
+     "base_rate_per_kh": 1.5,
+     "downtime_min": {
+      "median": 45,
+      "p90": 150
+     },
+     "symptom_phrases": [
+      "伺服报警",
+      "机器人突然停了",
+      "关节有异响"
+     ]
+    },
+    {
+     "mode_id": "WR.clamp",
+     "component": "clamp",
+     "component_name": "夹具气缸",
+     "category": "pneumatic",
+     "base_rate_per_kh": 2.5,
+     "downtime_min": {
+      "median": 20,
+      "p90": 60
+     },
+     "symptom_phrases": [
+      "夹具不到位",
+      "气缸不动作",
+      "工件夹不牢"
+     ]
+    },
+    {
+     "mode_id": "WR.control",
+     "component": "control",
+     "component_name": "机器人程序",
+     "category": "control",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 30,
+      "p90": 100
+     },
+     "symptom_phrases": [
+      "轨迹偏了",
+      "示教点丢了",
+      "程序跑飞"
+     ]
+    },
+    {
+     "mode_id": "WR.quality",
+     "component": "product",
+     "component_name": "产品",
+     "category": "quality",
+     "base_rate_per_kh": 3.0,
+     "downtime_min": {
+      "median": 15,
+      "p90": 45
+     },
+     "symptom_phrases": [
+      "焊偏",
+      "虚焊",
+      "焊穿了",
+      "焊缝不饱满"
+     ]
+    }
+   ],
+   "params": [
+    {
+     "param_id": "WR.current",
+     "name": "焊接电流"
+    },
+    {
+     "param_id": "WR.wire_speed",
+     "name": "送丝速度"
+    },
+    {
+     "param_id": "WR.travel_speed",
+     "name": "焊接速度"
+    }
+   ]
+  },
+  {
+   "type": "air_compressor",
+   "name": "空压机",
+   "output_per_run_hour": 0,
+   "failure_modes": [
+    {
+     "mode_id": "AC.pressure",
+     "component": "pressure",
+     "component_name": "供气压力",
+     "category": "pneumatic",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 40,
+      "p90": 120
+     },
+     "symptom_phrases": [
+      "压力上不去",
+      "一直加载不停",
+      "出口压力低"
+     ]
+    },
+    {
+     "mode_id": "AC.motor",
+     "component": "motor",
+     "component_name": "电机",
+     "category": "electrical",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 60,
+      "p90": 200
+     },
+     "symptom_phrases": [
+      "空压机跳闸了",
+      "电机很烫"
+     ]
+    },
+    {
+     "mode_id": "AC.oil",
+     "component": "oil",
+     "component_name": "油气系统",
+     "category": "lubrication",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 40,
+      "p90": 120
+     },
+     "symptom_phrases": [
+      "油温高报警",
+      "跑油了"
+     ]
+    },
+    {
+     "mode_id": "AC.dryer",
+     "component": "dryer",
+     "component_name": "冷干机",
+     "category": "thermal",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 30,
+      "p90": 90
+     },
+     "symptom_phrases": [
+      "冷干机报警",
+      "气里有水"
+     ]
+    }
+   ],
+   "params": []
+  },
+  {
+   "type": "chiller",
+   "name": "冷水机",
+   "output_per_run_hour": 0,
+   "failure_modes": [
+    {
+     "mode_id": "CH.cooling",
+     "component": "cooling",
+     "component_name": "制冷",
+     "category": "thermal",
+     "base_rate_per_kh": 2.0,
+     "downtime_min": {
+      "median": 45,
+      "p90": 150
+     },
+     "symptom_phrases": [
+      "水温降不下来",
+      "高压报警",
+      "制冷效果差"
+     ]
+    },
+    {
+     "mode_id": "CH.pump",
+     "component": "pump",
+     "component_name": "水泵",
+     "category": "mechanical",
+     "base_rate_per_kh": 1.0,
+     "downtime_min": {
+      "median": 40,
+      "p90": 120
+     },
+     "symptom_phrases": [
+      "水泵异响",
+      "水流量低"
+     ]
+    }
+   ],
+   "params": []
+  }
+ ],
+ "equipment": [
+  {
+   "id": "IM-01",
+   "name": "1号注塑机",
+   "type": "injection_molding",
+   "line": "L1",
+   "aliases": [
+    "1号注塑机",
+    "一号注塑机",
+    "1#注塑机",
+    "注塑机1号",
+    "1号注塑",
+    "一号注塑",
+    "1#注塑",
+    "注塑1号",
+    "IM-01",
+    "IM01",
+    "IM1"
+   ]
+  },
+  {
+   "id": "IM-02",
+   "name": "2号注塑机",
+   "type": "injection_molding",
+   "line": "L1",
+   "aliases": [
+    "2号注塑机",
+    "二号注塑机",
+    "2#注塑机",
+    "注塑机2号",
+    "2号注塑",
+    "二号注塑",
+    "2#注塑",
+    "注塑2号",
+    "IM-02",
+    "IM02",
+    "IM2"
+   ]
+  },
+  {
+   "id": "IM-03",
+   "name": "3号注塑机",
+   "type": "injection_molding",
+   "line": "L1",
+   "aliases": [
+    "3号注塑机",
+    "三号注塑机",
+    "3#注塑机",
+    "注塑机3号",
+    "3号注塑",
+    "三号注塑",
+    "3#注塑",
+    "注塑3号",
+    "IM-03",
+    "IM03",
+    "IM3"
+   ]
+  },
+  {
+   "id": "IM-04",
+   "name": "4号注塑机",
+   "type": "injection_molding",
+   "line": "L1",
+   "aliases": [
+    "4号注塑机",
+    "四号注塑机",
+    "4#注塑机",
+    "注塑机4号",
+    "4号注塑",
+    "四号注塑",
+    "4#注塑",
+    "注塑4号",
+    "IM-04",
+    "IM04",
+    "IM4"
+   ]
+  },
+  {
+   "id": "PR-01",
+   "name": "1号冲压机",
+   "type": "stamping_press",
+   "line": "L2",
+   "aliases": [
+    "1号冲压机",
+    "一号冲压机",
+    "1#冲压机",
+    "冲压机1号",
+    "1号冲床",
+    "一号冲床",
+    "1#冲床",
+    "冲床1号",
+    "1号压机",
+    "一号压机",
+    "1#压机",
+    "压机1号",
+    "PR-01",
+    "PR01",
+    "PR1"
+   ]
+  },
+  {
+   "id": "PR-02",
+   "name": "2号冲压机",
+   "type": "stamping_press",
+   "line": "L2",
+   "aliases": [
+    "2号冲压机",
+    "二号冲压机",
+    "2#冲压机",
+    "冲压机2号",
+    "2号冲床",
+    "二号冲床",
+    "2#冲床",
+    "冲床2号",
+    "2号压机",
+    "二号压机",
+    "2#压机",
+    "压机2号",
+    "PR-02",
+    "PR02",
+    "PR2"
+   ]
+  },
+  {
+   "id": "PR-03",
+   "name": "3号冲压机",
+   "type": "stamping_press",
+   "line": "L2",
+   "aliases": [
+    "3号冲压机",
+    "三号冲压机",
+    "3#冲压机",
+    "冲压机3号",
+    "3号冲床",
+    "三号冲床",
+    "3#冲床",
+    "冲床3号",
+    "3号压机",
+    "三号压机",
+    "3#压机",
+    "压机3号",
+    "PR-03",
+    "PR03",
+    "PR3"
+   ]
+  },
+  {
+   "id": "CNC-01",
+   "name": "1号加工中心",
+   "type": "cnc_center",
+   "line": "L3",
+   "aliases": [
+    "1号加工中心",
+    "一号加工中心",
+    "1#加工中心",
+    "加工中心1号",
+    "1号CNC",
+    "一号CNC",
+    "1#CNC",
+    "CNC1号",
+    "1号数控",
+    "一号数控",
+    "1#数控",
+    "数控1号",
+    "CNC-01",
+    "CNC01",
+    "CNC1"
+   ]
+  },
+  {
+   "id": "CNC-02",
+   "name": "2号加工中心",
+   "type": "cnc_center",
+   "line": "L3",
+   "aliases": [
+    "2号加工中心",
+    "二号加工中心",
+    "2#加工中心",
+    "加工中心2号",
+    "2号CNC",
+    "二号CNC",
+    "2#CNC",
+    "CNC2号",
+    "2号数控",
+    "二号数控",
+    "2#数控",
+    "数控2号",
+    "CNC-02",
+    "CNC02",
+    "CNC2"
+   ]
+  },
+  {
+   "id": "CNC-03",
+   "name": "3号加工中心",
+   "type": "cnc_center",
+   "line": "L3",
+   "aliases": [
+    "3号加工中心",
+    "三号加工中心",
+    "3#加工中心",
+    "加工中心3号",
+    "3号CNC",
+    "三号CNC",
+    "3#CNC",
+    "CNC3号",
+    "3号数控",
+    "三号数控",
+    "3#数控",
+    "数控3号",
+    "CNC-03",
+    "CNC03",
+    "CNC3"
+   ]
+  },
+  {
+   "id": "WR-01",
+   "name": "1号焊接机器人",
+   "type": "welding_robot",
+   "line": "L4",
+   "aliases": [
+    "1号焊接机器人",
+    "一号焊接机器人",
+    "1#焊接机器人",
+    "焊接机器人1号",
+    "1号焊机",
+    "一号焊机",
+    "1#焊机",
+    "焊机1号",
+    "1号机器人",
+    "一号机器人",
+    "1#机器人",
+    "机器人1号",
+    "WR-01",
+    "WR01",
+    "WR1"
+   ]
+  },
+  {
+   "id": "WR-02",
+   "name": "2号焊接机器人",
+   "type": "welding_robot",
+   "line": "L4",
+   "aliases": [
+    "2号焊接机器人",
+    "二号焊接机器人",
+    "2#焊接机器人",
+    "焊接机器人2号",
+    "2号焊机",
+    "二号焊机",
+    "2#焊机",
+    "焊机2号",
+    "2号机器人",
+    "二号机器人",
+    "2#机器人",
+    "机器人2号",
+    "WR-02",
+    "WR02",
+    "WR2"
+   ]
+  },
+  {
+   "id": "AC-01",
+   "name": "1号空压机",
+   "type": "air_compressor",
+   "line": "UT",
+   "aliases": [
+    "1号空压机",
+    "一号空压机",
+    "1#空压机",
+    "空压机1号",
+    "1号气泵",
+    "一号气泵",
+    "1#气泵",
+    "气泵1号",
+    "AC-01",
+    "AC01",
+    "AC1"
+   ]
+  },
+  {
+   "id": "AC-02",
+   "name": "2号空压机",
+   "type": "air_compressor",
+   "line": "UT",
+   "aliases": [
+    "2号空压机",
+    "二号空压机",
+    "2#空压机",
+    "空压机2号",
+    "2号气泵",
+    "二号气泵",
+    "2#气泵",
+    "气泵2号",
+    "AC-02",
+    "AC02",
+    "AC2"
+   ]
+  },
+  {
+   "id": "CH-01",
+   "name": "1号冷水机",
+   "type": "chiller",
+   "line": "UT",
+   "aliases": [
+    "1号冷水机",
+    "一号冷水机",
+    "1#冷水机",
+    "冷水机1号",
+    "1号冷却水机组",
+    "一号冷却水机组",
+    "1#冷却水机组",
+    "冷却水机组1号",
+    "CH-01",
+    "CH01",
+    "CH1",
+    "冷水机",
+    "冷却水机组"
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "AC-01",
+   "name": "1号空压机",
+   "kind": "air",
+   "serves": [
+    "IM-01",
+    "IM-02",
+    "IM-03",
+    "IM-04",
+    "PR-01",
+    "PR-02",
+    "PR-03"
+   ]
+  },
+  {
+   "id": "AC-02",
+   "name": "2号空压机",
+   "kind": "air",
+   "serves": [
+    "CNC-01",
+    "CNC-02",
+    "CNC-03",
+    "WR-01",
+    "WR-02"
+   ]
+  },
+  {
+   "id": "CH-01",
+   "name": "冷水机",
+   "kind": "cooling_water",
+   "serves": [
+    "IM-01",
+    "IM-02",
+    "IM-03",
+    "IM-04",
+    "CNC-01",
+    "CNC-02",
+    "CNC-03"
+   ]
+  },
+  {
+   "id": "PD-01",
+   "name": "配电房",
+   "kind": "power",
+   "serves": [
+    "*"
+   ]
+  }
+ ],
+ "operators": [
+  {
+   "code": "OP01",
+   "role": "operator",
+   "nicknames": [
+    "小王"
+   ]
+  },
+  {
+   "code": "OP02",
+   "role": "operator",
+   "nicknames": [
+    "老张"
+   ]
+  },
+  {
+   "code": "OP03",
+   "role": "operator",
+   "nicknames": [
+    "小李"
+   ]
+  },
+  {
+   "code": "OP04",
+   "role": "operator",
+   "nicknames": [
+    "老刘"
+   ]
+  },
+  {
+   "code": "OP05",
+   "role": "operator",
+   "nicknames": [
+    "小赵"
+   ]
+  },
+  {
+   "code": "OP06",
+   "role": "operator",
+   "nicknames": [
+    "阿强"
+   ]
+  },
+  {
+   "code": "OP07",
+   "role": "operator",
+   "nicknames": [
+    "小孙"
+   ]
+  },
+  {
+   "code": "OP08",
+   "role": "operator",
+   "nicknames": [
+    "老周"
+   ]
+  },
+  {
+   "code": "OP09",
+   "role": "operator",
+   "nicknames": [
+    "小吴"
+   ]
+  },
+  {
+   "code": "OP10",
+   "role": "operator",
+   "nicknames": [
+    "老郑"
+   ]
+  },
+  {
+   "code": "OP11",
+   "role": "operator",
+   "nicknames": [
+    "小冯"
+   ]
+  },
+  {
+   "code": "OP12",
+   "role": "operator",
+   "nicknames": [
+    "老陈"
+   ]
+  },
+  {
+   "code": "OP13",
+   "role": "operator",
+   "nicknames": [
+    "小褚"
+   ]
+  },
+  {
+   "code": "OP14",
+   "role": "operator",
+   "nicknames": [
+    "老卫"
+   ]
+  },
+  {
+   "code": "OP15",
+   "role": "operator",
+   "nicknames": [
+    "小蒋"
+   ]
+  },
+  {
+   "code": "OP16",
+   "role": "operator",
+   "nicknames": [
+    "老沈"
+   ]
+  },
+  {
+   "code": "OP17",
+   "role": "operator",
+   "nicknames": [
+    "小韩"
+   ]
+  },
+  {
+   "code": "OP18",
+   "role": "operator",
+   "nicknames": [
+    "老杨"
+   ]
+  },
+  {
+   "code": "MT01",
+   "role": "technician",
+   "nicknames": [
+    "老许",
+    "许师傅"
+   ]
+  },
+  {
+   "code": "MT02",
+   "role": "technician",
+   "nicknames": [
+    "小何",
+    "何师傅"
+   ]
+  },
+  {
+   "code": "MT03",
+   "role": "technician",
+   "nicknames": [
+    "阿吕",
+    "吕师傅"
+   ]
+  },
+  {
+   "code": "EQ01",
+   "role": "equipment_officer",
+   "nicknames": [
+    "设备员",
+    "设备科"
+   ]
+  }
+ ],
+ "default_roster": {
+  "operators": [
+   {
+    "equipment": [
+     "IM-01",
+     "IM-02"
+    ],
+    "A": "OP01",
+    "B": "OP03",
+    "C": "OP05"
+   },
+   {
+    "equipment": [
+     "IM-03",
+     "IM-04"
+    ],
+    "A": "OP02",
+    "B": "OP04",
+    "C": "OP06"
+   },
+   {
+    "equipment": [
+     "PR-01",
+     "PR-02",
+     "PR-03"
+    ],
+    "A": "OP07",
+    "B": "OP08",
+    "C": "OP09"
+   },
+   {
+    "equipment": [
+     "CNC-01",
+     "CNC-02",
+     "CNC-03"
+    ],
+    "A": "OP10",
+    "B": "OP11",
+    "C": "OP12"
+   },
+   {
+    "equipment": [
+     "WR-01",
+     "WR-02"
+    ],
+    "A": "OP13",
+    "B": "OP14",
+    "C": "OP15"
+   }
+  ],
+  "technicians": {
+   "A": "MT01",
+   "B": "MT02",
+   "C": "MT03"
+  },
+  "spare_operators": [
+   "OP16",
+   "OP17",
+   "OP18"
+  ]
+ },
+ "default_production": {
+  "hours": {
+   "A": 7.5,
+   "B": 7.5,
+   "C": 6.0
+  },
+  "rest_weekdays": [
+   6
+  ],
+  "jitter": 0.08,
+  "utility_hours_rule": "公用设施每班运行小时 = 其所服务设备当班运行小时的最大值"
+ },
+ "env_event_kinds": [
+  {
+   "kind": "utility_alarm",
+   "name": "公用设施报警或波动",
+   "asset": "公用设施编号（AC-01/AC-02/CH-01/PD-01）"
+  },
+  {
+   "kind": "changeover",
+   "name": "换模、换型",
+   "asset": "设备编号"
+  },
+  {
+   "kind": "param_change",
+   "name": "工艺参数或程序变更",
+   "asset": "设备编号",
+   "attrs": "param_id、from、to"
+  },
+  {
+   "kind": "pm_service",
+   "name": "预防性保养或润滑",
+   "asset": "设备编号",
+   "attrs": "component、technician"
+  },
+  {
+   "kind": "material_change",
+   "name": "来料、耗材或备件批次切换",
+   "asset": "设备编号",
+   "attrs": "lot、material"
+  },
+  {
+   "kind": "ambient_reading",
+   "name": "车间环境读数（每班一条）",
+   "asset": "WS（车间）",
+   "attrs": "variable、value"
+  }
+ ]
+}

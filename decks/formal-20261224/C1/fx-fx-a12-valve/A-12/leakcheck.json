@@ -1,0 +1,10 @@
+{
+ "scene_id": "A-12",
+ "seed": 66112,
+ "reports": 168,
+ "reports_caused_by_root_cause": 37,
+ "reports_with_clue": 13,
+ "pass": true,
+ "fails": [],
+ "warnings": []
+}

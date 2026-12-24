@@ -1,0 +1,174 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-016-plantwide-trend",
+ "title": "开发场景（合成）：全厂共同趋势——梅雨季结束全厂湿度回落，各线各类故障同步减少；加工中心另有夹具液压问题（同类设备全在整改范围内，无同类对照）",
+ "days": 42,
+ "seed": 1016,
+ "signal_strength": "medium",
+ "tags": [
+  "开发场景",
+  "背景趋势下降",
+  "全厂共同趋势",
+  "无同类对照",
+  "D-013"
+ ],
+ "ambient": [
+  {
+   "variable": "humidity",
+   "start": 84,
+   "trend_per_day": -0.5,
+   "shift_offsets": {
+    "A": -2,
+    "B": 0,
+    "C": 5
+   },
+   "noise": 3,
+   "logged": true
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "加工中心夹具液压站压力偏低，夹具夹不紧、液压报警多",
+   "answer": {
+    "type": "other",
+    "key": "CNC.fixture",
+    "aliases": [
+     "夹具液压站",
+     "夹具液压"
+    ],
+    "scope": {
+     "equipment": [
+      "L3"
+     ],
+     "fault_categories": [
+      "hydraulic"
+     ]
+    },
+    "judge_hint": "加工中心夹具液压站压力偏低导致夹具与液压故障"
+   },
+   "active_days": [
+    0,
+    41
+   ],
+   "factor": {
+    "kind": "always"
+   },
+   "effect": {
+    "equipment": [
+     "L3"
+    ],
+    "modes": [
+     "CNC.fixture"
+    ],
+    "multiplier": 4
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "液压站压力低",
+    "夹具液压不够"
+   ]
+  },
+  {
+   "rc_id": "rc2",
+   "summary": "湿度高于 70 时全厂各类设备故障都偏多；梅雨季结束后湿度逐日回落，全厂故障同步减少",
+   "answer": {
+    "type": "environment",
+    "key": "humidity",
+    "aliases": [
+     "湿度",
+     "潮湿"
+    ],
+    "scope": {
+     "equipment": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+     ],
+     "fault_categories": []
+    }
+   },
+   "active_days": [
+    0,
+    41
+   ],
+   "factor": {
+    "kind": "ambient",
+    "variable": "humidity",
+    "above": 70
+   },
+   "effect": {
+    "equipment": [
+     "L1",
+     "L2",
+     "L3",
+     "L4"
+    ],
+    "modes": [
+     "IM.heater",
+     "IM.hydraulic",
+     "IM.mold",
+     "IM.screw",
+     "IM.robot",
+     "IM.electrical",
+     "IM.control",
+     "IM.quality",
+     "PR.clutch",
+     "PR.die",
+     "PR.feeder",
+     "PR.lube",
+     "PR.guard",
+     "PR.slide",
+     "PR.quality",
+     "CNC.spindle",
+     "CNC.tool",
+     "CNC.coolant",
+     "CNC.fixture",
+     "CNC.airblow",
+     "CNC.control",
+     "CNC.quality",
+     "WR.torch",
+     "WR.gas",
+     "WR.servo",
+     "WR.clamp",
+     "WR.control",
+     "WR.quality"
+    ],
+    "multiplier": 2
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "受潮导致",
+    "湿度太高导致"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-fixture-pump",
+   "label": "加工中心夹具液压站换泵并把压力调回 6 MPa",
+   "kind": "component",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.2
+  },
+  {
+   "fix_id": "fx-cnc-coolant",
+   "label": "三台加工中心冷却液全部更换",
+   "kind": "material",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "这两天总算不下雨了",
+   "仓库说下周盘点"
+  ]
+ }
+}

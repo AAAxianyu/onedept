@@ -1,0 +1,82 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-012-blank-rotation",
+ "title": "开发场景（合成）：空白对照——顶班操作人轮换、维修人不记录",
+ "days": 35,
+ "seed": 1012,
+ "signal_strength": "none",
+ "tags": [
+  "开发场景",
+  "空白对照"
+ ],
+ "roster": {
+  "repairer_logged": false,
+  "overrides": [
+   {
+    "role": "operator",
+    "code": "OP17",
+    "equipment": [
+     "L3"
+    ],
+    "shifts": [
+     "B"
+    ],
+    "days": [
+     5,
+     18
+    ]
+   },
+   {
+    "role": "operator",
+    "code": "OP17",
+    "equipment": [
+     "L3"
+    ],
+    "shifts": [
+     "C"
+    ],
+    "days": [
+     19,
+     34
+    ]
+   },
+   {
+    "role": "operator",
+    "code": "OP18",
+    "equipment": [
+     "L4"
+    ],
+    "shifts": [
+     "A"
+    ],
+    "days": [
+     10,
+     34
+    ]
+   },
+   {
+    "role": "technician",
+    "code": "MT03",
+    "shifts": [
+     "A"
+    ],
+    "days": [
+     14,
+     20
+    ]
+   }
+  ]
+ },
+ "report_style": {
+  "distractors": [
+   "何师傅前两天刚弄过这台",
+   "工件夹上去有点松动",
+   "料摸着有点潮",
+   "灯闪了一下"
+  ],
+  "distractor_prob": 0.25
+ }
+}

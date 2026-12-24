@@ -1,0 +1,130 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-006-night-confound",
+ "title": "开发场景（合成）：注塑线夜班每小时故障高，但夜班只开 2.5 小时（暴露量混杂）",
+ "days": 42,
+ "seed": 1006,
+ "signal_strength": "medium",
+ "tags": [
+  "开发场景",
+  "暴露量混杂",
+  "班次"
+ ],
+ "production": {
+  "overrides": [
+   {
+    "equipment": [
+     "L1"
+    ],
+    "shifts": [
+     "A"
+    ],
+    "days": [
+     0,
+     41
+    ],
+    "hours": 8.0
+   },
+   {
+    "equipment": [
+     "L1"
+    ],
+    "shifts": [
+     "C"
+    ],
+    "days": [
+     0,
+     41
+    ],
+    "hours": 2.5
+   }
+  ]
+ },
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "夜班开机时模温与料温未到位就投产",
+   "answer": {
+    "type": "shift",
+    "key": "C",
+    "aliases": [
+     "夜班"
+    ],
+    "scope": {
+     "equipment": [
+      "L1"
+     ],
+     "fault_categories": [
+      "thermal",
+      "mechanical",
+      "tooling"
+     ]
+    }
+   },
+   "active_days": [
+    4,
+    41
+   ],
+   "factor": {
+    "kind": "shift",
+    "shifts": [
+     "C"
+    ]
+   },
+   "effect": {
+    "equipment": [
+     "L1"
+    ],
+    "modes": [
+     "IM.heater",
+     "IM.screw",
+     "IM.hydraulic",
+     "IM.mold"
+    ],
+    "multiplier": 8
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "温度没到就开",
+    "没预热"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-preheat",
+   "label": "夜班开机加 40 分钟预热确认，模温料温到位才投产",
+   "kind": "process",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.15
+  },
+  {
+   "fix_id": "fx-heater",
+   "label": "更换 4 台注塑机加热圈",
+   "kind": "component",
+   "correct": false,
+   "side_effect": {
+    "equipment": [
+     "L1"
+    ],
+    "modes": [
+     "IM.heater"
+    ],
+    "factor": 0.9
+   }
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "今天食堂排队太长了",
+   "夜里有点冷",
+   "早上班车晚了十分钟"
+  ]
+ }
+}

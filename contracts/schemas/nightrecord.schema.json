@@ -1,0 +1,222 @@
+{
+ "$defs": {
+  "Hypothesis": {
+   "additionalProperties": false,
+   "properties": {
+    "hyp_id": {
+     "title": "Hyp Id",
+     "type": "string"
+    },
+    "rank": {
+     "maximum": 3,
+     "minimum": 1,
+     "title": "Rank",
+     "type": "integer"
+    },
+    "cause_type": {
+     "enum": [
+      "shift",
+      "operator",
+      "maintenance_induced",
+      "material_lot",
+      "utility",
+      "environment",
+      "changeover",
+      "maintenance_interval",
+      "process_change",
+      "other",
+      "none"
+     ],
+     "title": "Cause Type",
+     "type": "string"
+    },
+    "cause_key": {
+     "title": "Cause Key",
+     "type": "string"
+    },
+    "scope": {
+     "$ref": "#/$defs/HypothesisScope"
+    },
+    "statement": {
+     "title": "Statement",
+     "type": "string"
+    },
+    "evidence_events": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence Events",
+     "type": "array"
+    },
+    "evidence_stats": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence Stats",
+     "type": "array"
+    },
+    "confidence": {
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ],
+     "title": "Confidence",
+     "type": "string"
+    },
+    "recommend_check": {
+     "title": "Recommend Check",
+     "type": "boolean"
+    },
+    "check_action": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Check Action"
+    }
+   },
+   "required": [
+    "hyp_id",
+    "rank",
+    "cause_type",
+    "cause_key",
+    "scope",
+    "statement",
+    "confidence",
+    "recommend_check"
+   ],
+   "title": "Hypothesis",
+   "type": "object"
+  },
+  "HypothesisScope": {
+   "additionalProperties": false,
+   "properties": {
+    "equipment": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Equipment",
+     "type": "array"
+    },
+    "fault_categories": {
+     "items": {
+      "enum": [
+       "electrical",
+       "hydraulic",
+       "pneumatic",
+       "mechanical",
+       "lubrication",
+       "thermal",
+       "tooling",
+       "control",
+       "quality",
+       "other"
+      ],
+      "type": "string"
+     },
+     "title": "Fault Categories",
+     "type": "array"
+    }
+   },
+   "title": "HypothesisScope",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "nightrecord/1",
+   "default": "nightrecord/1",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "scene_id": {
+   "title": "Scene Id",
+   "type": "string"
+  },
+  "system": {
+   "enum": [
+    "detective",
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "title": "System",
+   "type": "string"
+  },
+  "night": {
+   "description": "第几晚（=当天日序号，0 起算），覆盖截至当天 24:00 的记录",
+   "minimum": 0,
+   "title": "Night",
+   "type": "integer"
+  },
+  "date": {
+   "format": "date",
+   "title": "Date",
+   "type": "string"
+  },
+  "hypotheses": {
+   "items": {
+    "$ref": "#/$defs/Hypothesis"
+   },
+   "maxItems": 3,
+   "title": "Hypotheses",
+   "type": "array"
+  },
+  "raw_citations": {
+   "default": 0,
+   "description": "模型原始输出里引用的编号总数（校验前）",
+   "title": "Raw Citations",
+   "type": "integer"
+  },
+  "raw_citations_valid": {
+   "default": 0,
+   "description": "其中存在且属于当晚可见记录的数量",
+   "title": "Raw Citations Valid",
+   "type": "integer"
+  },
+  "status": {
+   "default": "ok",
+   "enum": [
+    "ok",
+    "failed"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "error": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Error"
+  },
+  "calls": {
+   "description": "本晚模型调用的请求编号",
+   "items": {
+    "type": "string"
+   },
+   "title": "Calls",
+   "type": "array"
+  }
+ },
+ "required": [
+  "scene_id",
+  "system",
+  "night",
+  "date"
+ ],
+ "title": "NightRecord",
+ "type": "object"
+}

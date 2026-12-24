@@ -1,0 +1,35 @@
+{
+  "schema_version": "scene/1",
+  "scene_id": "dev-002-lot-spoken",
+  "title": "开发场景（合成）：来料批次只在口语里出现",
+  "synthetic": true,
+  "factory": "demo-yc-autoparts-v1",
+  "start_date": "2027-01-04",
+  "days": 42,
+  "seed": 1002,
+  "signal_strength": "medium",
+  "tags": ["开发场景", "仅口语", "公开例子"],
+  "materials": [
+    {"lot": "PA66-2412A", "material": "PA66 粒料", "equipment": ["IM-01", "IM-02", "IM-03", "IM-04"], "days": [[0, 9]], "logged": false},
+    {"lot": "PA66-2412B", "material": "PA66 粒料", "equipment": ["IM-01", "IM-02"], "days": [[10, 41]], "logged": false,
+     "spoken": {"prob": 0.15, "phrases": ["今天换的是2412B那批料", "料袋上写的2412B"]}},
+    {"lot": "PA66-2412C", "material": "PA66 粒料", "equipment": ["IM-03", "IM-04"], "days": [[10, 41]], "logged": false,
+     "spoken": {"prob": 0.15, "phrases": ["今天换的是2412C那批料", "料袋上写的2412C"]}}
+  ],
+  "root_causes": [
+    {"rc_id": "rc1", "summary": "2412B 批次粒料含水率偏高，未充分烘干",
+     "answer": {"type": "material_lot", "key": "PA66-2412B", "aliases": ["2412B"],
+                "scope": {"equipment": ["IM-01", "IM-02"], "fault_categories": ["quality"]}},
+     "active_days": [10, 41],
+     "factor": {"kind": "lot_in_use", "lot": "PA66-2412B"},
+     "effect": {"equipment": ["IM-01", "IM-02"], "modes": ["IM.quality", "IM.screw"], "multiplier": 3.5},
+     "visibility": "spoken_only",
+     "clues": {"prob": 0.4, "phrases": ["料摸着有点潮", "料斗里的料颜色发暗", "射出来的件一掰就断"]},
+     "leak_terms": ["含水率", "受潮了所以", "没烘干"]}
+  ],
+  "fixes": [
+    {"fix_id": "fx-dry", "label": "2412B 批次先烘干 4 小时再上料，并对后续来料抽检含水率", "kind": "material", "correct": true, "targets": ["rc1"], "residual": 0.0},
+    {"fix_id": "fx-mold-temp", "label": "把 1、2 号注塑机模温调高 5 度", "kind": "process", "correct": false}
+  ],
+  "report_style": {"distractors": ["今天食堂排队太长了", "仓库说下周盘点", "早上班车晚了十分钟"]}
+}

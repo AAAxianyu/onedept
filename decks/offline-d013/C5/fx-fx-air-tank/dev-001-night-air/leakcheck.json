@@ -1,0 +1,10 @@
+{
+ "scene_id": "dev-001-night-air",
+ "seed": 1001,
+ "reports": 309,
+ "reports_caused_by_root_cause": 151,
+ "reports_with_clue": 49,
+ "pass": true,
+ "fails": [],
+ "warnings": []
+}

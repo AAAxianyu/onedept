@@ -1,0 +1,130 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-013-power-mixed",
+ "title": "开发场景（合成）：配电电压波动后各线电气故障增多（有记录，口语也提到）",
+ "days": 42,
+ "seed": 1013,
+ "signal_strength": "medium",
+ "tags": [
+  "开发场景",
+  "混合可见",
+  "公用动力"
+ ],
+ "streams": [
+  {
+   "stream_id": "pd-dip",
+   "kind": "utility_alarm",
+   "assets": [
+    "PD-01"
+   ],
+   "label": "电压波动",
+   "days": [
+    0,
+    41
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.05,
+     "B": 0.06,
+     "C": 0.04
+    }
+   },
+   "logged": true,
+   "spoken": {
+    "within_minutes": 30,
+    "prob": 0.3,
+    "phrases": [
+     "灯闪了一下",
+     "刚才车间灯暗了一下"
+    ]
+   }
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "电压骤降使伺服与控制板复位",
+   "answer": {
+    "type": "utility",
+    "key": "PD-01",
+    "aliases": [
+     "配电房",
+     "电压"
+    ],
+    "scope": {
+     "equipment": [
+      "*"
+     ],
+     "fault_categories": [
+      "electrical",
+      "control"
+     ]
+    }
+   },
+   "active_days": [
+    3,
+    41
+   ],
+   "factor": {
+    "kind": "after_event",
+    "stream": "pd-dip",
+    "within_minutes": 30
+   },
+   "effect": {
+    "equipment": [
+     "L1",
+     "L3",
+     "L4"
+    ],
+    "modes": [
+     "IM.electrical",
+     "IM.control",
+     "CNC.control",
+     "WR.servo",
+     "WR.control"
+    ],
+    "trigger_prob": 0.06
+   },
+   "visibility": "mixed",
+   "clues": {
+    "prob": 0.3,
+    "phrases": [
+     "屏幕黑了一下又亮了",
+     "伺服报警自己复位了"
+    ]
+   },
+   "leak_terms": [
+    "电压不稳导致",
+    "电网问题"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-ups",
+   "label": "控制柜加稳压与不间断电源",
+   "kind": "utility",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.1
+  },
+  {
+   "fix_id": "fx-board",
+   "label": "更换各线控制板",
+   "kind": "component",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "今天食堂排队太长了",
+   "空调有点吵",
+   "下午要来检查"
+  ]
+ }
+}

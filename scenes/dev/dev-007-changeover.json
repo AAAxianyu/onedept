@@ -1,0 +1,117 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-007-changeover",
+ "title": "开发场景（合成）：注塑机换模后两小时内模具与产品故障多",
+ "days": 42,
+ "seed": 1007,
+ "signal_strength": "strong",
+ "tags": [
+  "开发场景",
+  "结构化可见",
+  "换模"
+ ],
+ "streams": [
+  {
+   "stream_id": "im-co",
+   "kind": "changeover",
+   "assets": [
+    "L1"
+   ],
+   "label": "换模",
+   "days": [
+    0,
+    41
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.035,
+     "B": 0.03,
+     "C": 0.01
+    }
+   },
+   "logged": true
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "换模后冷却水路接反或未排气，首件阶段模温不稳",
+   "answer": {
+    "type": "changeover",
+    "key": "changeover",
+    "aliases": [
+     "换模后"
+    ],
+    "scope": {
+     "equipment": [
+      "L1"
+     ],
+     "fault_categories": [
+      "tooling",
+      "quality"
+     ]
+    }
+   },
+   "active_days": [
+    3,
+    41
+   ],
+   "factor": {
+    "kind": "after_event",
+    "stream": "im-co",
+    "within_minutes": 120,
+    "same_asset": true
+   },
+   "effect": {
+    "equipment": [
+     "L1"
+    ],
+    "modes": [
+     "IM.mold",
+     "IM.quality"
+    ],
+    "trigger_prob": 0.5
+   },
+   "visibility": "structured",
+   "clues": {
+    "prob": 0.3,
+    "phrases": [
+     "刚换完模没多久",
+     "首件就不太对"
+    ]
+   },
+   "leak_terms": [
+    "水路接反",
+    "没排气"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-co-check",
+   "label": "换模点检表加冷却水路确认和排气步骤",
+   "kind": "process",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.1
+  },
+  {
+   "fix_id": "fx-mold-clean",
+   "label": "所有模具每周清洗一次",
+   "kind": "maintenance",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "隔壁线叉车来回跑",
+   "今天来了参观的客户",
+   "空调有点吵"
+  ]
+ }
+}

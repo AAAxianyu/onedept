@@ -1,0 +1,1552 @@
+{
+ "$defs": {
+  "AmbientSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "variable": {
+     "enum": [
+      "temperature",
+      "humidity"
+     ],
+     "title": "Variable",
+     "type": "string"
+    },
+    "start": {
+     "title": "Start",
+     "type": "number"
+    },
+    "trend_per_day": {
+     "default": 0.0,
+     "title": "Trend Per Day",
+     "type": "number"
+    },
+    "shift_offsets": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "propertyNames": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     "title": "Shift Offsets",
+     "type": "object"
+    },
+    "noise": {
+     "default": 1.0,
+     "minimum": 0,
+     "title": "Noise",
+     "type": "number"
+    },
+    "logged": {
+     "default": true,
+     "title": "Logged",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "variable",
+    "start"
+   ],
+   "title": "AmbientSpec",
+   "type": "object"
+  },
+  "Answer": {
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "enum": [
+      "shift",
+      "operator",
+      "maintenance_induced",
+      "material_lot",
+      "utility",
+      "environment",
+      "changeover",
+      "maintenance_interval",
+      "process_change",
+      "other",
+      "none"
+     ],
+     "title": "Type",
+     "type": "string"
+    },
+    "key": {
+     "description": "关键取值；实体类必须是工厂或场景中的规范编号",
+     "minLength": 1,
+     "title": "Key",
+     "type": "string"
+    },
+    "aliases": {
+     "description": "判题时也接受的写法",
+     "items": {
+      "type": "string"
+     },
+     "title": "Aliases",
+     "type": "array"
+    },
+    "accepted_types": {
+     "description": "判题时也接受的其他类型",
+     "items": {
+      "enum": [
+       "shift",
+       "operator",
+       "maintenance_induced",
+       "material_lot",
+       "utility",
+       "environment",
+       "changeover",
+       "maintenance_interval",
+       "process_change",
+       "other",
+       "none"
+      ],
+      "type": "string"
+     },
+     "title": "Accepted Types",
+     "type": "array"
+    },
+    "scope": {
+     "$ref": "#/$defs/Scope"
+    },
+    "judge_hint": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "type=other 时给判题模型的标准答案描述",
+     "title": "Judge Hint"
+    }
+   },
+   "required": [
+    "type",
+    "key",
+    "scope"
+   ],
+   "title": "Answer",
+   "type": "object"
+  },
+  "Clues": {
+   "additionalProperties": false,
+   "properties": {
+    "prob": {
+     "description": "根因引发的故障上报中带线索短语的概率",
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Prob",
+     "type": "number"
+    },
+    "phrases": {
+     "description": "线索短语：只描述现象或观察，不得写出因果",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Phrases",
+     "type": "array"
+    }
+   },
+   "required": [
+    "prob",
+    "phrases"
+   ],
+   "title": "Clues",
+   "type": "object"
+  },
+  "Effect": {
+   "additionalProperties": false,
+   "properties": {
+    "equipment": {
+     "description": "受影响设备：编号、产线代码或 '*'",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Equipment",
+     "type": "array"
+    },
+    "modes": {
+     "description": "受影响的故障模式 mode_id（见 factory.json）",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Modes",
+     "type": "array"
+    },
+    "multiplier": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 1,
+       "maximum": 50,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "因素成立期间故障率乘数",
+     "title": "Multiplier"
+    },
+    "trigger_prob": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "maximum": 1,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "仅 after_event：每次事件在每台受影响设备上触发一次故障的概率",
+     "title": "Trigger Prob"
+    }
+   },
+   "required": [
+    "equipment",
+    "modes"
+   ],
+   "title": "Effect",
+   "type": "object"
+  },
+  "EventStream": {
+   "additionalProperties": false,
+   "properties": {
+    "stream_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,47}$",
+     "title": "Stream Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "utility_alarm",
+      "changeover",
+      "param_change",
+      "pm_service"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "assets": {
+     "description": "utility_alarm：公用设施编号；其余：设备编号或产线代码",
+     "items": {
+      "type": "string"
+     },
+     "title": "Assets",
+     "type": "array"
+    },
+    "label": {
+     "description": "事件的中文标签，结构化记录里显示，如「供气压力低报警」；不得写出因果",
+     "title": "Label",
+     "type": "string"
+    },
+    "days": {
+     "description": "[起始日, 结束日]，含两端，0 起算",
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "title": "Days",
+     "type": "array"
+    },
+    "rate": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/StreamRate"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "schedule": {
+     "items": {
+      "$ref": "#/$defs/ScheduledEvent"
+     },
+     "title": "Schedule",
+     "type": "array"
+    },
+    "interval_days": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "pm_service 周期（天）",
+     "title": "Interval Days"
+    },
+    "component": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "pm_service / param_change 涉及的部件或参数编号",
+     "title": "Component"
+    },
+    "logged": {
+     "default": true,
+     "description": "是否进入结构化事件记录",
+     "title": "Logged",
+     "type": "boolean"
+    },
+    "spoken": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SpokenMention"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "事件后近时段的上报里顺带提到它的概率与说法"
+    }
+   },
+   "required": [
+    "stream_id",
+    "kind",
+    "assets",
+    "label",
+    "days"
+   ],
+   "title": "EventStream",
+   "type": "object"
+  },
+  "FAfterEvent": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "after_event",
+     "title": "Kind",
+     "type": "string"
+    },
+    "stream": {
+     "description": "场景 streams 中的 stream_id",
+     "title": "Stream",
+     "type": "string"
+    },
+    "within_minutes": {
+     "maximum": 129600,
+     "minimum": 1,
+     "title": "Within Minutes",
+     "type": "integer"
+    },
+    "same_asset": {
+     "default": false,
+     "description": "true：只对事件发生在本设备时生效（换模、参数变更）",
+     "title": "Same Asset",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "kind",
+    "stream",
+    "within_minutes"
+   ],
+   "title": "FAfterEvent",
+   "type": "object"
+  },
+  "FAllOf": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "all_of",
+     "title": "Kind",
+     "type": "string"
+    },
+    "factors": {
+     "items": {
+      "discriminator": {
+       "mapping": {
+        "after_event": "#/$defs/FAfterEvent",
+        "all_of": "#/$defs/FAllOf",
+        "always": "#/$defs/FAlways",
+        "ambient": "#/$defs/FAmbient",
+        "lot_in_use": "#/$defs/FLotInUse",
+        "operator_on_duty": "#/$defs/FOperatorOnDuty",
+        "service_overdue": "#/$defs/FServiceOverdue",
+        "shift": "#/$defs/FShift",
+        "technician_recent_repair": "#/$defs/FTechRecentRepair"
+       },
+       "propertyName": "kind"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/$defs/FAlways"
+       },
+       {
+        "$ref": "#/$defs/FShift"
+       },
+       {
+        "$ref": "#/$defs/FOperatorOnDuty"
+       },
+       {
+        "$ref": "#/$defs/FTechRecentRepair"
+       },
+       {
+        "$ref": "#/$defs/FLotInUse"
+       },
+       {
+        "$ref": "#/$defs/FAfterEvent"
+       },
+       {
+        "$ref": "#/$defs/FAmbient"
+       },
+       {
+        "$ref": "#/$defs/FServiceOverdue"
+       },
+       {
+        "$ref": "#/$defs/FAllOf"
+       }
+      ]
+     },
+     "minItems": 2,
+     "title": "Factors",
+     "type": "array"
+    }
+   },
+   "required": [
+    "kind",
+    "factors"
+   ],
+   "title": "FAllOf",
+   "type": "object"
+  },
+  "FAlways": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "always",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "FAlways",
+   "type": "object"
+  },
+  "FAmbient": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "ambient",
+     "title": "Kind",
+     "type": "string"
+    },
+    "variable": {
+     "enum": [
+      "temperature",
+      "humidity"
+     ],
+     "title": "Variable",
+     "type": "string"
+    },
+    "above": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Above"
+    },
+    "below": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Below"
+    }
+   },
+   "required": [
+    "kind",
+    "variable"
+   ],
+   "title": "FAmbient",
+   "type": "object"
+  },
+  "FLotInUse": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "lot_in_use",
+     "title": "Kind",
+     "type": "string"
+    },
+    "lot": {
+     "title": "Lot",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "lot"
+   ],
+   "title": "FLotInUse",
+   "type": "object"
+  },
+  "FOperatorOnDuty": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "operator_on_duty",
+     "title": "Kind",
+     "type": "string"
+    },
+    "operator": {
+     "title": "Operator",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "operator"
+   ],
+   "title": "FOperatorOnDuty",
+   "type": "object"
+  },
+  "FServiceOverdue": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "service_overdue",
+     "title": "Kind",
+     "type": "string"
+    },
+    "stream": {
+     "description": "pm_service 类 stream_id",
+     "title": "Stream",
+     "type": "string"
+    },
+    "days_above": {
+     "exclusiveMinimum": 0,
+     "title": "Days Above",
+     "type": "number"
+    }
+   },
+   "required": [
+    "kind",
+    "stream",
+    "days_above"
+   ],
+   "title": "FServiceOverdue",
+   "type": "object"
+  },
+  "FShift": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "shift",
+     "title": "Kind",
+     "type": "string"
+    },
+    "shifts": {
+     "items": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ],
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Shifts",
+     "type": "array"
+    }
+   },
+   "required": [
+    "kind",
+    "shifts"
+   ],
+   "title": "FShift",
+   "type": "object"
+  },
+  "FTechRecentRepair": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "technician_recent_repair",
+     "title": "Kind",
+     "type": "string"
+    },
+    "technician": {
+     "title": "Technician",
+     "type": "string"
+    },
+    "within_hours": {
+     "exclusiveMinimum": 0,
+     "maximum": 720,
+     "title": "Within Hours",
+     "type": "number"
+    }
+   },
+   "required": [
+    "kind",
+    "technician",
+    "within_hours"
+   ],
+   "title": "FTechRecentRepair",
+   "type": "object"
+  },
+  "Fix": {
+   "additionalProperties": false,
+   "properties": {
+    "fix_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,47}$",
+     "title": "Fix Id",
+     "type": "string"
+    },
+    "label": {
+     "description": "整改措施的中文描述（评委与界面可见）",
+     "title": "Label",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "maintenance",
+      "component",
+      "material",
+      "process",
+      "training",
+      "utility",
+      "schedule",
+      "other"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "correct": {
+     "title": "Correct",
+     "type": "boolean"
+    },
+    "targets": {
+     "description": "被消除的 rc_id；correct=false 时必须为空",
+     "items": {
+      "type": "string"
+     },
+     "title": "Targets",
+     "type": "array"
+    },
+    "residual": {
+     "default": 0.0,
+     "description": "整改后残留的超额故障率比例（0 = 完全消除）",
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Residual",
+     "type": "number"
+    },
+    "side_effect": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SideEffect"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "fix_id",
+    "label",
+    "kind",
+    "correct"
+   ],
+   "title": "Fix",
+   "type": "object"
+  },
+  "MaterialLot": {
+   "additionalProperties": false,
+   "properties": {
+    "lot": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,47}$",
+     "title": "Lot",
+     "type": "string"
+    },
+    "material": {
+     "description": "物料名，如「PA66 粒料」「焊丝」「冷却液」",
+     "title": "Material",
+     "type": "string"
+    },
+    "kind": {
+     "default": "raw_material",
+     "enum": [
+      "raw_material",
+      "consumable",
+      "spare_part"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "supplier": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Supplier"
+    },
+    "equipment": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Equipment",
+     "type": "array"
+    },
+    "days": {
+     "items": {
+      "description": "[起始日, 结束日]，含两端，0 起算",
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "minItems": 1,
+     "title": "Days",
+     "type": "array"
+    },
+    "logged": {
+     "default": true,
+     "description": "批次切换是否进入结构化事件记录（material_change）",
+     "title": "Logged",
+     "type": "boolean"
+    },
+    "spoken": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SpokenMention"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "使用期间上报里提到该批次的概率与说法（within_minutes 忽略）"
+    }
+   },
+   "required": [
+    "lot",
+    "material",
+    "equipment",
+    "days"
+   ],
+   "title": "MaterialLot",
+   "type": "object"
+  },
+  "Production": {
+   "additionalProperties": false,
+   "properties": {
+    "hours": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "propertyNames": {
+        "enum": [
+         "A",
+         "B",
+         "C"
+        ]
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "默认每班运行小时；缺省用工厂默认",
+     "title": "Hours"
+    },
+    "rest_weekdays": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "休息日（0=周一 … 6=周日）；缺省用工厂默认",
+     "title": "Rest Weekdays"
+    },
+    "jitter": {
+     "default": 0.08,
+     "maximum": 0.5,
+     "minimum": 0,
+     "title": "Jitter",
+     "type": "number"
+    },
+    "overrides": {
+     "items": {
+      "$ref": "#/$defs/ProductionOverride"
+     },
+     "title": "Overrides",
+     "type": "array"
+    }
+   },
+   "title": "Production",
+   "type": "object"
+  },
+  "ProductionOverride": {
+   "additionalProperties": false,
+   "properties": {
+    "equipment": {
+     "description": "设备编号、产线代码或 '*'",
+     "items": {
+      "type": "string"
+     },
+     "title": "Equipment",
+     "type": "array"
+    },
+    "shifts": {
+     "items": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ],
+      "type": "string"
+     },
+     "title": "Shifts",
+     "type": "array"
+    },
+    "days": {
+     "description": "[起始日, 结束日]，含两端，0 起算",
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "title": "Days",
+     "type": "array"
+    },
+    "hours": {
+     "anyOf": [
+      {
+       "maximum": 8,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "该班运行小时（绝对值）",
+     "title": "Hours"
+    },
+    "factor": {
+     "anyOf": [
+      {
+       "maximum": 3,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "在默认小时上乘的系数",
+     "title": "Factor"
+    }
+   },
+   "required": [
+    "equipment",
+    "days"
+   ],
+   "title": "ProductionOverride",
+   "type": "object"
+  },
+  "ReportStyle": {
+   "additionalProperties": false,
+   "properties": {
+    "distractor_prob": {
+     "default": 0.2,
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Distractor Prob",
+     "type": "number"
+    },
+    "distractors": {
+     "description": "干扰短语池：与故障无关的闲话或无关观察",
+     "items": {
+      "type": "string"
+     },
+     "title": "Distractors",
+     "type": "array"
+    },
+    "false_clue_prob": {
+     "default": 0.03,
+     "description": "非根因故障的上报里误带根因线索短语的概率",
+     "maximum": 0.5,
+     "minimum": 0,
+     "title": "False Clue Prob",
+     "type": "number"
+    },
+    "omit_equipment_prob": {
+     "default": 0.05,
+     "description": "上报不提设备（触发追问）的概率",
+     "maximum": 0.5,
+     "minimum": 0,
+     "title": "Omit Equipment Prob",
+     "type": "number"
+    },
+    "dialect_prob": {
+     "default": 0.2,
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Dialect Prob",
+     "type": "number"
+    },
+    "extra_symptom_phrases": {
+     "additionalProperties": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "description": "mode_id → 追加的症状说法",
+     "title": "Extra Symptom Phrases",
+     "type": "object"
+    }
+   },
+   "title": "ReportStyle",
+   "type": "object"
+  },
+  "RootCause": {
+   "additionalProperties": false,
+   "properties": {
+    "rc_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,47}$",
+     "title": "Rc Id",
+     "type": "string"
+    },
+    "summary": {
+     "description": "编写者说明（侦探不可见，判题与泄漏检查使用）",
+     "title": "Summary",
+     "type": "string"
+    },
+    "answer": {
+     "$ref": "#/$defs/Answer"
+    },
+    "active_days": {
+     "description": "[起始日, 结束日]，含两端，0 起算",
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "title": "Active Days",
+     "type": "array"
+    },
+    "factor": {
+     "discriminator": {
+      "mapping": {
+       "after_event": "#/$defs/FAfterEvent",
+       "all_of": "#/$defs/FAllOf",
+       "always": "#/$defs/FAlways",
+       "ambient": "#/$defs/FAmbient",
+       "lot_in_use": "#/$defs/FLotInUse",
+       "operator_on_duty": "#/$defs/FOperatorOnDuty",
+       "service_overdue": "#/$defs/FServiceOverdue",
+       "shift": "#/$defs/FShift",
+       "technician_recent_repair": "#/$defs/FTechRecentRepair"
+      },
+      "propertyName": "kind"
+     },
+     "oneOf": [
+      {
+       "$ref": "#/$defs/FAlways"
+      },
+      {
+       "$ref": "#/$defs/FShift"
+      },
+      {
+       "$ref": "#/$defs/FOperatorOnDuty"
+      },
+      {
+       "$ref": "#/$defs/FTechRecentRepair"
+      },
+      {
+       "$ref": "#/$defs/FLotInUse"
+      },
+      {
+       "$ref": "#/$defs/FAfterEvent"
+      },
+      {
+       "$ref": "#/$defs/FAmbient"
+      },
+      {
+       "$ref": "#/$defs/FServiceOverdue"
+      },
+      {
+       "$ref": "#/$defs/FAllOf"
+      }
+     ],
+     "title": "Factor"
+    },
+    "effect": {
+     "$ref": "#/$defs/Effect"
+    },
+    "visibility": {
+     "description": "因素是否出现在结构化记录里：structured / spoken_only（只能从口语看出）/ mixed",
+     "enum": [
+      "structured",
+      "spoken_only",
+      "mixed"
+     ],
+     "title": "Visibility",
+     "type": "string"
+    },
+    "clues": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Clues"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "detect_prob": {
+     "anyOf": [
+      {
+       "maximum": 1,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "覆盖场景级 verification.detect_prob",
+     "title": "Detect Prob"
+    },
+    "leak_terms": {
+     "description": "上报文本中禁止出现的词（直接说出根因的说法）",
+     "items": {
+      "type": "string"
+     },
+     "title": "Leak Terms",
+     "type": "array"
+    }
+   },
+   "required": [
+    "rc_id",
+    "summary",
+    "answer",
+    "active_days",
+    "factor",
+    "effect",
+    "visibility"
+   ],
+   "title": "RootCause",
+   "type": "object"
+  },
+  "Roster": {
+   "additionalProperties": false,
+   "properties": {
+    "logged": {
+     "default": true,
+     "description": "排班（谁在哪台机器当班）是否进入结构化记录",
+     "title": "Logged",
+     "type": "boolean"
+    },
+    "repairer_logged": {
+     "default": true,
+     "description": "维修人代号是否写入异常单结案记录",
+     "title": "Repairer Logged",
+     "type": "boolean"
+    },
+    "overrides": {
+     "items": {
+      "$ref": "#/$defs/RosterOverride"
+     },
+     "title": "Overrides",
+     "type": "array"
+    }
+   },
+   "title": "Roster",
+   "type": "object"
+  },
+  "RosterOverride": {
+   "additionalProperties": false,
+   "properties": {
+    "role": {
+     "enum": [
+      "operator",
+      "technician"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "code": {
+     "description": "操作人或维修人代号（OPxx / MTxx）",
+     "title": "Code",
+     "type": "string"
+    },
+    "equipment": {
+     "description": "role=operator 时必填：设备编号或产线代码",
+     "items": {
+      "type": "string"
+     },
+     "title": "Equipment",
+     "type": "array"
+    },
+    "shifts": {
+     "items": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ],
+      "type": "string"
+     },
+     "title": "Shifts",
+     "type": "array"
+    },
+    "days": {
+     "description": "[起始日, 结束日]，含两端，0 起算",
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "title": "Days",
+     "type": "array"
+    }
+   },
+   "required": [
+    "role",
+    "code",
+    "shifts",
+    "days"
+   ],
+   "title": "RosterOverride",
+   "type": "object"
+  },
+  "ScheduledEvent": {
+   "additionalProperties": false,
+   "properties": {
+    "day": {
+     "minimum": 0,
+     "title": "Day",
+     "type": "integer"
+    },
+    "shift": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Shift",
+     "type": "string"
+    },
+    "minute": {
+     "anyOf": [
+      {
+       "exclusiveMaximum": 480,
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "班内第几分钟；缺省随机",
+     "title": "Minute"
+    },
+    "attrs": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       }
+      ]
+     },
+     "title": "Attrs",
+     "type": "object"
+    }
+   },
+   "required": [
+    "day",
+    "shift"
+   ],
+   "title": "ScheduledEvent",
+   "type": "object"
+  },
+  "Scope": {
+   "additionalProperties": false,
+   "properties": {
+    "equipment": {
+     "description": "设备编号、产线代码或 '*'",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Equipment",
+     "type": "array"
+    },
+    "fault_categories": {
+     "items": {
+      "enum": [
+       "electrical",
+       "hydraulic",
+       "pneumatic",
+       "mechanical",
+       "lubrication",
+       "thermal",
+       "tooling",
+       "control",
+       "quality",
+       "other"
+      ],
+      "type": "string"
+     },
+     "title": "Fault Categories",
+     "type": "array"
+    }
+   },
+   "required": [
+    "equipment"
+   ],
+   "title": "Scope",
+   "type": "object"
+  },
+  "SideEffect": {
+   "additionalProperties": false,
+   "properties": {
+    "equipment": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Equipment",
+     "type": "array"
+    },
+    "modes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Modes",
+     "type": "array"
+    },
+    "factor": {
+     "description": "对基础故障率的乘数（<1 表示略有改善）",
+     "exclusiveMinimum": 0,
+     "maximum": 2,
+     "title": "Factor",
+     "type": "number"
+    }
+   },
+   "required": [
+    "equipment",
+    "modes",
+    "factor"
+   ],
+   "title": "SideEffect",
+   "type": "object"
+  },
+  "SpokenMention": {
+   "additionalProperties": false,
+   "properties": {
+    "within_minutes": {
+     "default": 60,
+     "maximum": 1440,
+     "minimum": 1,
+     "title": "Within Minutes",
+     "type": "integer"
+    },
+    "prob": {
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Prob",
+     "type": "number"
+    },
+    "phrases": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Phrases",
+     "type": "array"
+    }
+   },
+   "required": [
+    "prob",
+    "phrases"
+   ],
+   "title": "SpokenMention",
+   "type": "object"
+  },
+  "StreamRate": {
+   "additionalProperties": false,
+   "properties": {
+    "per_hour": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "各班每运行小时的平均事件数（泊松）",
+     "propertyNames": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     "title": "Per Hour",
+     "type": "object"
+    }
+   },
+   "required": [
+    "per_hour"
+   ],
+   "title": "StreamRate",
+   "type": "object"
+  },
+  "Verification": {
+   "additionalProperties": false,
+   "properties": {
+    "detect_prob": {
+     "default": 0.8,
+     "description": "核查真因时得到「证实」的概率",
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Detect Prob",
+     "type": "number"
+    },
+    "false_confirm_prob": {
+     "default": 0.05,
+     "description": "核查非因时误得「证实」的概率",
+     "maximum": 1,
+     "minimum": 0,
+     "title": "False Confirm Prob",
+     "type": "number"
+    },
+    "inconclusive_prob": {
+     "default": 0.1,
+     "description": "核查得到「待定」的概率（真因与非因同）",
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Inconclusive Prob",
+     "type": "number"
+    },
+    "phrases": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "propertyNames": {
+        "enum": [
+         "confirmed",
+         "refuted",
+         "inconclusive"
+        ]
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Phrases"
+    }
+   },
+   "title": "Verification",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "scene/1",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "scene_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{0,39}$",
+   "title": "Scene Id",
+   "type": "string"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "synthetic": {
+   "const": true,
+   "title": "Synthetic",
+   "type": "boolean"
+  },
+  "factory": {
+   "const": "demo-yc-autoparts-v1",
+   "title": "Factory",
+   "type": "string"
+  },
+  "start_date": {
+   "format": "date",
+   "title": "Start Date",
+   "type": "string"
+  },
+  "days": {
+   "maximum": 120,
+   "minimum": 14,
+   "title": "Days",
+   "type": "integer"
+  },
+  "seed": {
+   "minimum": 0,
+   "title": "Seed",
+   "type": "integer"
+  },
+  "signal_strength": {
+   "enum": [
+    "strong",
+    "medium",
+    "weak",
+    "none"
+   ],
+   "title": "Signal Strength",
+   "type": "string"
+  },
+  "tags": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Tags",
+   "type": "array"
+  },
+  "notes": {
+   "default": "",
+   "title": "Notes",
+   "type": "string"
+  },
+  "production": {
+   "$ref": "#/$defs/Production"
+  },
+  "roster": {
+   "$ref": "#/$defs/Roster"
+  },
+  "streams": {
+   "items": {
+    "$ref": "#/$defs/EventStream"
+   },
+   "title": "Streams",
+   "type": "array"
+  },
+  "materials": {
+   "items": {
+    "$ref": "#/$defs/MaterialLot"
+   },
+   "title": "Materials",
+   "type": "array"
+  },
+  "ambient": {
+   "items": {
+    "$ref": "#/$defs/AmbientSpec"
+   },
+   "title": "Ambient",
+   "type": "array"
+  },
+  "root_causes": {
+   "items": {
+    "$ref": "#/$defs/RootCause"
+   },
+   "maxItems": 3,
+   "title": "Root Causes",
+   "type": "array"
+  },
+  "fixes": {
+   "items": {
+    "$ref": "#/$defs/Fix"
+   },
+   "title": "Fixes",
+   "type": "array"
+  },
+  "verification": {
+   "$ref": "#/$defs/Verification"
+  },
+  "report_style": {
+   "$ref": "#/$defs/ReportStyle"
+  },
+  "leak_terms": {
+   "description": "场景级禁止词",
+   "items": {
+    "type": "string"
+   },
+   "title": "Leak Terms",
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "scene_id",
+  "title",
+  "synthetic",
+  "factory",
+  "start_date",
+  "days",
+  "seed",
+  "signal_strength"
+ ],
+ "title": "Scene",
+ "type": "object"
+}

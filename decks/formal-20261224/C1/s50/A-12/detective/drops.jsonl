@@ -1,0 +1,4 @@
+{"night": 16, "drops": [{"index": 1, "cause_type": "other", "cause_key": "IM-02 近 7 天故障集中上升", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "近 7 天故障集中上升", "moved": ["IM-02"]}}]}
+{"night": 17, "drops": [{"index": 1, "cause_type": "other", "cause_key": "IM-02 近期故障增多", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "近期故障增多", "moved": ["IM-02"]}}]}
+{"night": 26, "drops": [{"index": 2, "cause_type": "other", "cause_key": "2027-02-04 15:02（早班）前后 CNC-01 主轴与 IM-02 液压油温异常", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "2027-02-04 15:02（早班）前后 主轴与 液压油温异常", "moved": ["CNC-01", "IM-02"]}}]}
+{"night": 34, "drops": [{"index": 2, "cause_type": "other", "cause_key": "CNC-01/WR-01 同时段故障集中", "reason": "key_devices_moved_to_scope", "kept": true, "detail": {"key": "同时段故障集中", "moved": ["CNC-01", "WR-01"]}}]}

@@ -1,0 +1,120 @@
+{
+ "_source": "research/evidence/S13-AIGateway模型列表-20261216.json（AI Gateway 匿名模型列表，2026-12-16 存证）；Key 到位当天回读并更新。单位：元/百万 token；ASR 为元/千秒。",
+ "models": {
+  "kimi-k3": {
+   "input_per_m": 22,
+   "output_per_m": 110,
+   "cached_input_per_m": 2.2
+  },
+  "qwen3.8-max": {
+   "input_per_m": 13.2,
+   "output_per_m": 39.6,
+   "cached_input_per_m": 1.65
+  },
+  "deepseek-v4-pro": {
+   "input_per_m": 4.95,
+   "output_per_m": 14.85,
+   "cached_input_per_m": 0.5,
+   "time_prices": [
+    {
+     "rule": "忙时",
+     "tz": "Asia/Shanghai",
+     "start": "08:00",
+     "end": "22:00",
+     "input_per_m": 9.9,
+     "output_per_m": 29.7
+    },
+    {
+     "rule": "闲时",
+     "tz": "Asia/Shanghai",
+     "start": "22:00",
+     "end": "08:00",
+     "input_per_m": 4.95,
+     "output_per_m": 14.85
+    }
+   ]
+  },
+  "glm-5.1": {
+   "input_per_m": 7.7,
+   "output_per_m": 26,
+   "cached_input_per_m": 1.8
+  },
+  "glm-5.2": {
+   "input_per_m": 8,
+   "output_per_m": 28,
+   "cached_input_per_m": 2
+  },
+  "deepseek-v4.1-flash-1017": {
+   "input_per_m": 1.1,
+   "output_per_m": 4.4,
+   "cached_input_per_m": 0.02,
+   "time_prices": [
+    {
+     "rule": "忙时",
+     "tz": "Asia/Shanghai",
+     "start": "08:00",
+     "end": "22:00",
+     "input_per_m": 2.2,
+     "output_per_m": 8.8
+    },
+    {
+     "rule": "闲时",
+     "tz": "Asia/Shanghai",
+     "start": "22:00",
+     "end": "08:00",
+     "input_per_m": 1.1,
+     "output_per_m": 4.4
+    }
+   ]
+  },
+  "qwen3.7-plus": {
+   "input_per_m": 4.4,
+   "output_per_m": 17.6,
+   "cached_input_per_m": 0.88
+  },
+  "glm-5.3-flash": {
+   "input_per_m": 0.88,
+   "output_per_m": 3.08,
+   "cached_input_per_m": 0.25
+  },
+  "MiniMax-M2.5": {
+   "input_per_m": 2.31,
+   "output_per_m": 9.24,
+   "cached_input_per_m": 0.46
+  },
+  "qwen3.8-flash": {
+   "input_per_m": 0.88,
+   "output_per_m": 2.97,
+   "cached_input_per_m": 0.11
+  },
+  "qwen3-asr-flash": {
+   "per_1000_seconds": 0.24
+  },
+  "text-embedding-3-small": {
+   "input_per_m": 0.16,
+   "output_per_m": 0.16
+  },
+  "qwen3.6-plus": {
+   "input_per_m": 5.5,
+   "output_per_m": 33,
+   "cached_input_per_m": 0.55
+  },
+  "qwen3-rerank": {
+   "input_per_m": 0.55,
+   "output_per_m": 0.55
+  },
+  "seedance-2.0-fast": {
+   "per_1000_seconds": 420.0
+  },
+  "glm-5.3": {
+   "input_per_m": 8.8,
+   "output_per_m": 30.8,
+   "cached_input_per_m": 2.2
+  },
+  "kimi-k2.5": {
+   "input_per_m": 4.4,
+   "output_per_m": 23.1,
+   "cached_input_per_m": 0.88
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "scene/1",
+  "scene_id": "dev-001-night-air",
+  "title": "开发场景（合成）：夜班供气压力波动",
+  "synthetic": true,
+  "factory": "demo-yc-autoparts-v1",
+  "start_date": "2027-01-04",
+  "days": 42,
+  "seed": 1001,
+  "signal_strength": "strong",
+  "tags": ["开发场景", "结构化可见", "公开例子"],
+  "notes": "开发文档 §2.3 公开例子，只作开发场景。",
+  "streams": [
+    {"stream_id": "ac1-lowp", "kind": "utility_alarm", "assets": ["AC-01"], "label": "供气压力低报警",
+     "days": [0, 41], "rate": {"per_hour": {"A": 0.02, "B": 0.03, "C": 0.35}}, "logged": true,
+     "spoken": {"within_minutes": 40, "prob": 0.3, "phrases": ["刚才气管那边嘶了一下", "气压表针往下掉了一截"]}},
+    {"stream_id": "im-co", "kind": "changeover", "assets": ["L1"], "label": "换模", "days": [0, 41],
+     "rate": {"per_hour": {"A": 0.02, "B": 0.02, "C": 0.005}}, "logged": true}
+  ],
+  "root_causes": [
+    {"rc_id": "rc1", "summary": "夜班用气负荷下 1 号空压机供气压力周期性跌落，气动执行件动作不到位",
+     "answer": {"type": "utility", "key": "AC-01", "aliases": ["1号空压机"],
+                "scope": {"equipment": ["IM-01", "IM-02", "IM-03", "IM-04", "PR-01", "PR-02", "PR-03"], "fault_categories": ["pneumatic"]}},
+     "active_days": [2, 41],
+     "factor": {"kind": "after_event", "stream": "ac1-lowp", "within_minutes": 30},
+     "effect": {"equipment": ["L1", "L2"], "modes": ["IM.robot", "PR.clutch"], "trigger_prob": 0.25},
+     "visibility": "structured",
+     "clues": {"prob": 0.3, "phrases": ["夹爪动作软绵绵的", "气缸推不到底"]},
+     "leak_terms": ["供气不足", "空压机压力不够", "气压低导致"]}
+  ],
+  "fixes": [
+    {"fix_id": "fx-air-tank", "label": "给 1 号空压机加装储气罐并调整夜班加载压力", "kind": "utility", "correct": true, "targets": ["rc1"], "residual": 0.1},
+    {"fix_id": "fx-robot-valve", "label": "更换注塑机机械手电磁阀", "kind": "component", "correct": false,
+     "side_effect": {"equipment": ["L1"], "modes": ["IM.robot"], "factor": 0.9}}
+  ],
+  "report_style": {"distractors": ["今天食堂排队太长了", "隔壁线在换模，叉车来回跑", "早上班车晚了十分钟"], "distractor_prob": 0.2}
+}

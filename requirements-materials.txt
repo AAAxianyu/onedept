@@ -1,0 +1,4 @@
+# 材料：PPT 文字读取与测试（pip install -i https://mirrors.aliyun.com/pypi/simple/ -r requirements-materials.txt）
+python-pptx==1.0.2
+defusedxml
+# PPT 生成用 Node：cd tools/deck && npm install --registry=https://registry.npmmirror.com（pptxgenjs 3.12）

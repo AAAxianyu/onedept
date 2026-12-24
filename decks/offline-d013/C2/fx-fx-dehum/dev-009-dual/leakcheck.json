@@ -1,0 +1,10 @@
+{
+ "scene_id": "dev-009-dual",
+ "seed": 1009,
+ "reports": 237,
+ "reports_caused_by_root_cause": 74,
+ "reports_with_clue": 0,
+ "pass": true,
+ "fails": [],
+ "warnings": []
+}

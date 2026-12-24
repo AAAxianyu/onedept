@@ -1,0 +1,223 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-011-blank-busy",
+ "title": "开发场景（合成）：空白对照——事件多、批次有记录、像线索的闲话多",
+ "days": 42,
+ "seed": 1011,
+ "signal_strength": "none",
+ "tags": [
+  "开发场景",
+  "空白对照",
+  "暴露量混杂"
+ ],
+ "production": {
+  "overrides": [
+   {
+    "equipment": [
+     "CNC-01"
+    ],
+    "shifts": [
+     "A",
+     "B",
+     "C"
+    ],
+    "days": [
+     0,
+     41
+    ],
+    "hours": 8.0
+   },
+   {
+    "equipment": [
+     "L2"
+    ],
+    "shifts": [
+     "C"
+    ],
+    "days": [
+     10,
+     20
+    ],
+    "hours": 0
+   }
+  ]
+ },
+ "streams": [
+  {
+   "stream_id": "ac2-lowp",
+   "kind": "utility_alarm",
+   "assets": [
+    "AC-02"
+   ],
+   "label": "供气压力低报警",
+   "days": [
+    0,
+    41
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.08,
+     "B": 0.08,
+     "C": 0.12
+    }
+   },
+   "logged": true,
+   "spoken": {
+    "within_minutes": 40,
+    "prob": 0.3,
+    "phrases": [
+     "气压表针往下掉了一截"
+    ]
+   }
+  },
+  {
+   "stream_id": "ch-hot",
+   "kind": "utility_alarm",
+   "assets": [
+    "CH-01"
+   ],
+   "label": "冷却水温高报警",
+   "days": [
+    0,
+    41
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.04,
+     "B": 0.04,
+     "C": 0.02
+    }
+   },
+   "logged": true
+  },
+  {
+   "stream_id": "co",
+   "kind": "changeover",
+   "assets": [
+    "L1",
+    "L2"
+   ],
+   "label": "换模",
+   "days": [
+    0,
+    41
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.03,
+     "B": 0.03,
+     "C": 0.01
+    }
+   },
+   "logged": true
+  },
+  {
+   "stream_id": "pm",
+   "kind": "pm_service",
+   "assets": [
+    "L2"
+   ],
+   "label": "润滑保养",
+   "days": [
+    0,
+    41
+   ],
+   "interval_days": 12,
+   "component": "lube",
+   "logged": true
+  },
+  {
+   "stream_id": "cnc-feed",
+   "kind": "param_change",
+   "assets": [
+    "CNC-01"
+   ],
+   "label": "工艺参数调整",
+   "days": [
+    0,
+    41
+   ],
+   "schedule": [
+    {
+     "day": 10,
+     "shift": "A",
+     "attrs": {
+      "from": "800",
+      "to": "900"
+     }
+    }
+   ],
+   "component": "CNC.feed",
+   "logged": true
+  }
+ ],
+ "materials": [
+  {
+   "lot": "PA66-2501A",
+   "material": "PA66 粒料",
+   "equipment": [
+    "L1"
+   ],
+   "days": [
+    [
+     0,
+     20
+    ]
+   ],
+   "logged": true,
+   "spoken": {
+    "prob": 0.2,
+    "phrases": [
+     "料袋上写的2501A"
+    ]
+   }
+  },
+  {
+   "lot": "PA66-2501B",
+   "material": "PA66 粒料",
+   "equipment": [
+    "L1"
+   ],
+   "days": [
+    [
+     21,
+     41
+    ]
+   ],
+   "logged": true,
+   "spoken": {
+    "prob": 0.2,
+    "phrases": [
+     "今天换的是2501B那批料"
+    ]
+   }
+  }
+ ],
+ "ambient": [
+  {
+   "variable": "temperature",
+   "start": 8,
+   "trend_per_day": 0.2,
+   "shift_offsets": {
+    "A": 3,
+    "B": 2,
+    "C": -3
+   },
+   "noise": 1.5,
+   "logged": true
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "小何今天来过一趟",
+   "空压机那边有点吵",
+   "这两天有点潮",
+   "刚换完模没多久",
+   "老沈今天顶班"
+  ],
+  "distractor_prob": 0.3
+ }
+}

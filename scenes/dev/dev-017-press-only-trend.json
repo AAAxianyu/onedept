@@ -1,0 +1,147 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-017-press-only-trend",
+ "title": "开发场景（合成）：只有冲压线有趋势——冲压车间新风改造后湿度逐日回落，冲压机各类故障随之减少，别的车间不受影响；另有送料机导轨问题（背景对照最不利的情况）",
+ "days": 42,
+ "seed": 1017,
+ "signal_strength": "medium",
+ "tags": [
+  "开发场景",
+  "背景趋势下降",
+  "仅目标类型有趋势",
+  "无同类对照",
+  "D-013"
+ ],
+ "ambient": [
+  {
+   "variable": "humidity",
+   "start": 84,
+   "trend_per_day": -0.5,
+   "shift_offsets": {
+    "A": -2,
+    "B": 0,
+    "C": 5
+   },
+   "noise": 3,
+   "logged": true
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "冲压机送料机导轨磨损，送料卡滞多",
+   "answer": {
+    "type": "other",
+    "key": "PR.feeder",
+    "aliases": [
+     "送料机导轨",
+     "送料导轨"
+    ],
+    "scope": {
+     "equipment": [
+      "L2"
+     ],
+     "fault_categories": [
+      "mechanical"
+     ]
+    },
+    "judge_hint": "冲压机送料机导轨磨损导致送料卡滞"
+   },
+   "active_days": [
+    0,
+    41
+   ],
+   "factor": {
+    "kind": "always"
+   },
+   "effect": {
+    "equipment": [
+     "L2"
+    ],
+    "modes": [
+     "PR.feeder"
+    ],
+    "multiplier": 4
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "导轨磨损",
+    "导轨磨坏"
+   ]
+  },
+  {
+   "rc_id": "rc2",
+   "summary": "冲压车间湿度高于 70 时冲压机各类故障都偏多；新风改造后冲压车间湿度逐日回落，冲压机故障随之减少",
+   "answer": {
+    "type": "environment",
+    "key": "humidity",
+    "aliases": [
+     "湿度",
+     "潮湿"
+    ],
+    "scope": {
+     "equipment": [
+      "L2"
+     ],
+     "fault_categories": []
+    }
+   },
+   "active_days": [
+    0,
+    41
+   ],
+   "factor": {
+    "kind": "ambient",
+    "variable": "humidity",
+    "above": 70
+   },
+   "effect": {
+    "equipment": [
+     "L2"
+    ],
+    "modes": [
+     "PR.clutch",
+     "PR.die",
+     "PR.feeder",
+     "PR.lube",
+     "PR.guard",
+     "PR.slide",
+     "PR.quality"
+    ],
+    "multiplier": 2.5
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "受潮导致",
+    "湿度太高导致"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-feeder-rail",
+   "label": "三台冲压机送料机导轨更换并重新校直",
+   "kind": "component",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.2
+  },
+  {
+   "fix_id": "fx-press-die",
+   "label": "冲压模具全部换新",
+   "kind": "component",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "新风机这两天一直开着",
+   "今天来了两个新学徒"
+  ]
+ }
+}

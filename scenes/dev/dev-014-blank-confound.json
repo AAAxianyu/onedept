@@ -1,0 +1,102 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-014-blank-confound",
+ "title": "开发场景（合成）：空白对照——各线开班差异大（暴露量混杂）",
+ "days": 28,
+ "seed": 1014,
+ "signal_strength": "none",
+ "tags": [
+  "开发场景",
+  "空白对照",
+  "暴露量混杂"
+ ],
+ "production": {
+  "overrides": [
+   {
+    "equipment": [
+     "L3"
+    ],
+    "shifts": [
+     "B",
+     "C"
+    ],
+    "days": [
+     0,
+     27
+    ],
+    "hours": 0
+   },
+   {
+    "equipment": [
+     "L1"
+    ],
+    "shifts": [
+     "C"
+    ],
+    "days": [
+     0,
+     27
+    ],
+    "hours": 2.0
+   },
+   {
+    "equipment": [
+     "L4"
+    ],
+    "shifts": [
+     "A"
+    ],
+    "days": [
+     7,
+     27
+    ],
+    "factor": 1.07
+   }
+  ]
+ },
+ "streams": [
+  {
+   "stream_id": "ac1",
+   "kind": "utility_alarm",
+   "assets": [
+    "AC-01"
+   ],
+   "label": "供气压力低报警",
+   "days": [
+    0,
+    27
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.02,
+     "B": 0.03,
+     "C": 0.3
+    }
+   },
+   "logged": true
+  }
+ ],
+ "ambient": [
+  {
+   "variable": "humidity",
+   "start": 70,
+   "trend_per_day": 0.3,
+   "shift_offsets": {
+    "A": -2,
+    "B": 0,
+    "C": 6
+   },
+   "noise": 3,
+   "logged": true
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "夜里有点冷",
+   "今天来了两个新学徒"
+  ]
+ }
+}

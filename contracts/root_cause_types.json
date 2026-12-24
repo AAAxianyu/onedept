@@ -1,0 +1,17 @@
+{
+ "schema_version": "rootcausetypes/1",
+ "note": "根因类型表（公开接口约定）。场景答案与侦探假设都用这里的 type 与 key 写法；判题按「类型 + 关键取值 + 影响范围」结构化判定，type=other 由判题模型判定。",
+ "types": [
+  {"type": "shift", "name": "班次因素", "key": "班次代码 A / B / C", "example": "C"},
+  {"type": "operator", "name": "当班操作人因素（操作习惯、技能）", "key": "操作人代号 OPxx", "example": "OP07"},
+  {"type": "maintenance_induced", "name": "维修或保养引入（某位维修人修过后易复发）", "key": "维修人代号 MTxx", "example": "MT02"},
+  {"type": "material_lot", "name": "来料、耗材或备件批次", "key": "批次号（场景 materials[].lot）", "example": "PA66-2412B"},
+  {"type": "utility", "name": "公用动力（供气、冷却水、供电）", "key": "公用设施编号 AC-01 / AC-02 / CH-01 / PD-01", "example": "AC-01"},
+  {"type": "environment", "name": "车间环境（温度、湿度）", "key": "temperature 或 humidity", "example": "temperature"},
+  {"type": "changeover", "name": "换模、换型后的一段时间", "key": "固定写 changeover", "example": "changeover"},
+  {"type": "maintenance_interval", "name": "保养或润滑周期过长", "key": "故障模式编号 mode_id（factory.json）", "example": "PR.lube"},
+  {"type": "process_change", "name": "工艺参数或程序变更", "key": "参数编号 param_id（factory.json）", "example": "IM.hold_time"},
+  {"type": "other", "name": "其他（不属于以上类型）", "key": "简短中文描述；判题以 judge_hint 为准", "example": "冷却水路结垢"},
+  {"type": "none", "name": "无共因（只用于空白对照的说明，不出现在答案里）", "key": "-", "example": "-"}
+ ]
+}

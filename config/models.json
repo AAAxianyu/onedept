@@ -1,0 +1,49 @@
+{
+  "_note": "D-009 §3 默认分工；D-018 本人裁定（2026-12-23 15:46）：抽取改用 qwen3.8-flash 关推理，回退 glm-5.3-flash 关推理；侦探、B2、核查回报解析仍用 glm-5.3-flash 关推理；判题 qwen3.8-max（与侦探不同家族）。followup、clue 两个抽取类角色代码没有调用，与 extract 保持一致。模型 ID 与 base_url 全部走配置；正式运行（E1 保留集、E2 封存集）不启用跨模型回退。",
+  "roles": {
+    "extract": "qwen3.8-flash",
+    "followup": "qwen3.8-flash",
+    "clue": "qwen3.8-flash",
+    "verify_parse": "glm-5.3-flash",
+    "detective": "glm-5.3-flash",
+    "baseline_b2": "glm-5.3-flash",
+    "judge": "qwen3.8-max",
+    "embed": "text-embedding-3-small",
+    "rerank": "qwen3-rerank",
+    "asr": "qwen3-asr-flash"
+  },
+  "fallbacks": {
+    "extract": "glm-5.3-flash",
+    "followup": "glm-5.3-flash",
+    "clue": "glm-5.3-flash",
+    "verify_parse": "qwen3.8-flash",
+    "detective": "qwen3.8-flash",
+    "baseline_b2": "qwen3.8-flash"
+  },
+  "request_params": {
+    "_note": "D-018：对话类调用随请求体附加的参数，按模型写，回退模型用它自己那一行；换模型只改上面的 roles / fallbacks，参数跟着模型走。glm 系默认推理会超时、写满上限被截断，一律 thinking.type = disabled；qwen 系用 enable_thinking = false。某个角色要另设时写在 by_role.<角色>.<模型>，优先于 by_model。不得覆盖 model、messages、max_tokens、stream、n。",
+    "by_model": {
+      "glm-5.3-flash": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "qwen3.8-flash": {
+        "enable_thinking": false
+      },
+      "qwen3.8-max": {
+        "enable_thinking": false
+      }
+    },
+    "by_role": {}
+  },
+  "timeouts_s": {
+    "_note": "D-019：按角色设单次请求超时（秒），超时后按原规则最多重试 2 次。B2 在 42 天的场景里整段读记录，校准时 P90 已到 25 秒、最长 29.6 秒，原来统一 30 秒会让 B2 某晚 3 次都超时、记为失败、计为未发现，对照偏向侦探。没列的角色用 default。",
+    "default": 30,
+    "extract": 30,
+    "verify_parse": 30,
+    "detective": 90,
+    "baseline_b2": 120,
+    "judge": 60
+  }
+}

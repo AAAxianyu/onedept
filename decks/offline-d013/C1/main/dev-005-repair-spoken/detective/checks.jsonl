@@ -1,0 +1,1 @@
+{"night": 15, "result_day": 16, "hyp_id": "H0076", "cause_type": "maintenance_induced", "cause_key": "MT02", "scope": {"equipment": ["CNC-01", "CNC-02"], "fault_categories": ["mechanical", "thermal"]}, "task_id": "K0001", "sim_verdict": "confirmed", "suggested": "confirmed", "final": "confirmed", "hit_rc": "rc1", "reopened": false}

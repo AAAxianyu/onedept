@@ -1,0 +1,280 @@
+{
+ "schema_version": "tmdeck/1",
+ "deck_id": "offline-d013",
+ "provider": "offline",
+ "replay_label": "回放 · 统计模式 · 未接平台模型（合成场景）",
+ "platform_note": "经 OpenCSG AI Gateway 调用平台模型（平台指向以主办方通知为准）",
+ "synthetic_note": "场景为合成数据（模拟车间），非真实工厂记录",
+ "created": "2026-12-16T07:42:15",
+ "contract": "1.1",
+ "code_sha256": "83d1344eb03adfbb134efd29edd221ca5c26136efc2ec4a12da0f2930cb6baae",
+ "simulator_sha256": {
+  "engine.py": "4bbd1d8e5d1a0079ce913e3073e36e046e5359ee1c959c46b481fd1a41ca5dd8",
+  "text.py": "c64db9b32ae087a0ea4970e1f6a6a3918b95f96d57e64ff8375c3a4617db001b",
+  "simulator_concat": "2b6f1b8ed3da96944bf5d8e9eeeaa011d6d1ef153e7d9a61950e164e77331f9c"
+ },
+ "factory": {
+  "lines": [
+   {
+    "code": "L1",
+    "name": "注塑车间",
+    "equipment": [
+     "IM-01",
+     "IM-02",
+     "IM-03",
+     "IM-04"
+    ]
+   },
+   {
+    "code": "L2",
+    "name": "冲压车间",
+    "equipment": [
+     "PR-01",
+     "PR-02",
+     "PR-03"
+    ]
+   },
+   {
+    "code": "L3",
+    "name": "机加车间",
+    "equipment": [
+     "CNC-01",
+     "CNC-02",
+     "CNC-03"
+    ]
+   },
+   {
+    "code": "L4",
+    "name": "焊装车间",
+    "equipment": [
+     "WR-01",
+     "WR-02"
+    ]
+   },
+   {
+    "code": "UT",
+    "name": "公用动力",
+    "equipment": [
+     "AC-01",
+     "AC-02",
+     "CH-01"
+    ]
+   }
+  ],
+  "equipment": {
+   "IM-01": {
+    "line": "L1",
+    "type": "injection_molding",
+    "name": "1号注塑机"
+   },
+   "IM-02": {
+    "line": "L1",
+    "type": "injection_molding",
+    "name": "2号注塑机"
+   },
+   "IM-03": {
+    "line": "L1",
+    "type": "injection_molding",
+    "name": "3号注塑机"
+   },
+   "IM-04": {
+    "line": "L1",
+    "type": "injection_molding",
+    "name": "4号注塑机"
+   },
+   "PR-01": {
+    "line": "L2",
+    "type": "stamping_press",
+    "name": "1号冲压机"
+   },
+   "PR-02": {
+    "line": "L2",
+    "type": "stamping_press",
+    "name": "2号冲压机"
+   },
+   "PR-03": {
+    "line": "L2",
+    "type": "stamping_press",
+    "name": "3号冲压机"
+   },
+   "CNC-01": {
+    "line": "L3",
+    "type": "cnc_center",
+    "name": "1号加工中心"
+   },
+   "CNC-02": {
+    "line": "L3",
+    "type": "cnc_center",
+    "name": "2号加工中心"
+   },
+   "CNC-03": {
+    "line": "L3",
+    "type": "cnc_center",
+    "name": "3号加工中心"
+   },
+   "WR-01": {
+    "line": "L4",
+    "type": "welding_robot",
+    "name": "1号焊接机器人"
+   },
+   "WR-02": {
+    "line": "L4",
+    "type": "welding_robot",
+    "name": "2号焊接机器人"
+   },
+   "AC-01": {
+    "line": "UT",
+    "type": "air_compressor",
+    "name": "1号空压机"
+   },
+   "AC-02": {
+    "line": "UT",
+    "type": "air_compressor",
+    "name": "2号空压机"
+   },
+   "CH-01": {
+    "line": "UT",
+    "type": "chiller",
+    "name": "1号冷水机"
+   }
+  },
+  "assets": {
+   "AC-01": "1号空压机",
+   "AC-02": "2号空压机",
+   "CH-01": "冷水机",
+   "PD-01": "配电房"
+  },
+  "categories": {
+   "electrical": {
+    "code": "electrical",
+    "name": "电气",
+    "keywords": [
+     "电气",
+     "跳闸",
+     "过载",
+     "报警停机"
+    ]
+   },
+   "hydraulic": {
+    "code": "hydraulic",
+    "name": "液压",
+    "keywords": [
+     "液压",
+     "漏油",
+     "油压"
+    ]
+   },
+   "pneumatic": {
+    "code": "pneumatic",
+    "name": "气动",
+    "keywords": [
+     "气动",
+     "气压",
+     "气缸"
+    ]
+   },
+   "mechanical": {
+    "code": "mechanical",
+    "name": "机械",
+    "keywords": [
+     "机械",
+     "异响",
+     "卡滞",
+     "磨损"
+    ]
+   },
+   "lubrication": {
+    "code": "lubrication",
+    "name": "润滑",
+    "keywords": [
+     "润滑",
+     "缺油",
+     "加油"
+    ]
+   },
+   "thermal": {
+    "code": "thermal",
+    "name": "温控与冷却",
+    "keywords": [
+     "温度",
+     "冷却",
+     "过热"
+    ]
+   },
+   "tooling": {
+    "code": "tooling",
+    "name": "模具与工装刀具",
+    "keywords": [
+     "模具",
+     "刀具",
+     "工装",
+     "焊枪"
+    ]
+   },
+   "control": {
+    "code": "control",
+    "name": "控制与程序",
+    "keywords": [
+     "程序",
+     "系统",
+     "参数",
+     "控制"
+    ]
+   },
+   "quality": {
+    "code": "quality",
+    "name": "产品质量异常",
+    "keywords": [
+     "不良",
+     "尺寸",
+     "缺陷"
+    ]
+   },
+   "other": {
+    "code": "other",
+    "name": "其他",
+    "keywords": []
+   }
+  },
+  "shifts": {
+   "A": "早班",
+   "B": "中班",
+   "C": "夜班"
+  }
+ },
+ "cards": [
+  {
+   "card_id": "C1",
+   "file": "C1.json",
+   "blank": false,
+   "days": 42
+  },
+  {
+   "card_id": "C2",
+   "file": "C2.json",
+   "blank": false,
+   "days": 42
+  },
+  {
+   "card_id": "C3",
+   "file": "C3.json",
+   "blank": true,
+   "days": 42
+  },
+  {
+   "card_id": "C4",
+   "file": "C4.json",
+   "blank": false,
+   "days": 42
+  },
+  {
+   "card_id": "C5",
+   "file": "C5.json",
+   "blank": false,
+   "days": 42
+  }
+ ],
+ "source": {
+  "kind": "built"
+ }
+}

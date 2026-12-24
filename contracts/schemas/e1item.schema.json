@@ -1,0 +1,303 @@
+{
+ "$defs": {
+  "ClueLabel": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "symptom",
+      "material",
+      "person",
+      "environment",
+      "operation",
+      "utility",
+      "time",
+      "other"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "value": {
+     "title": "Value",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "value"
+   ],
+   "title": "ClueLabel",
+   "type": "object"
+  },
+  "E1Expected": {
+   "additionalProperties": false,
+   "properties": {
+    "equipment": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "设备编号；原文无法确定时为 null",
+     "title": "Equipment"
+    },
+    "component": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "部件编号（factory.json failure_modes.component）；无法确定为 null",
+     "title": "Component"
+    },
+    "fault_category": {
+     "anyOf": [
+      {
+       "enum": [
+        "electrical",
+        "hydraulic",
+        "pneumatic",
+        "mechanical",
+        "lubrication",
+        "thermal",
+        "tooling",
+        "control",
+        "quality",
+        "other"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fault Category"
+    },
+    "stopped": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "是否已停机；原文未提为 null",
+     "title": "Stopped"
+    },
+    "urgency": {
+     "anyOf": [
+      {
+       "enum": [
+        "high",
+        "medium",
+        "low"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Urgency"
+    },
+    "safety": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Safety"
+    },
+    "needs_followup": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Needs Followup"
+    },
+    "followup_field": {
+     "anyOf": [
+      {
+       "enum": [
+        "equipment",
+        "symptom"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Followup Field"
+    },
+    "transcript": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "kind=transcribe 的参考转写",
+     "title": "Transcript"
+    },
+    "clues": {
+     "description": "可选：应抽出的口语线索（只报告，不设阈值）",
+     "items": {
+      "$ref": "#/$defs/ClueLabel"
+     },
+     "title": "Clues",
+     "type": "array"
+    }
+   },
+   "title": "E1Expected",
+   "type": "object"
+  },
+  "E1Input": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "文字上报原文；kind=transcribe 时可空",
+     "title": "Text"
+    },
+    "audio_file": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "相对于条目文件所在目录的音频路径（wav/mp3/m4a）",
+     "title": "Audio File"
+    },
+    "reporter": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "上报人代号 OPxx/MTxx；未知可空",
+     "title": "Reporter"
+    },
+    "reported_at": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "上报时间（含时区）；用于推断班次",
+     "title": "Reported At"
+    },
+    "followup_answer": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "若系统追问，上报人会怎么答（一句话）",
+     "title": "Followup Answer"
+    }
+   },
+   "title": "E1Input",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "e1item/1",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "item_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{0,39}$",
+   "title": "Item Id",
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "report",
+    "transcribe"
+   ],
+   "title": "Kind",
+   "type": "string"
+  },
+  "synthetic": {
+   "description": "合成数据为 true；本人真人录音为 false 并在 tags 写明「本人录音」",
+   "title": "Synthetic",
+   "type": "boolean"
+  },
+  "input": {
+   "$ref": "#/$defs/E1Input"
+  },
+  "expected": {
+   "$ref": "#/$defs/E1Expected"
+  },
+  "tags": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Tags",
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "item_id",
+  "kind",
+  "synthetic",
+  "input",
+  "expected"
+ ],
+ "title": "E1Item",
+ "type": "object"
+}

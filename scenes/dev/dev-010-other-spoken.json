@@ -1,0 +1,96 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-010-other-spoken",
+ "title": "开发场景（合成）：2 号加工中心夹具定位松动，只在口语里能听出来（弱信号）",
+ "days": 42,
+ "seed": 1010,
+ "signal_strength": "weak",
+ "tags": [
+  "开发场景",
+  "仅口语",
+  "其他类型",
+  "弱信号"
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "CNC-02 夹具定位销磨损，工件定位松动",
+   "answer": {
+    "type": "other",
+    "key": "定位销磨损",
+    "aliases": [
+     "定位销",
+     "销子"
+    ],
+    "judge_hint": "2 号加工中心夹具定位销磨损、工件定位松动",
+    "scope": {
+     "equipment": [
+      "CNC-02"
+     ],
+     "fault_categories": [
+      "hydraulic",
+      "quality"
+     ]
+    }
+   },
+   "active_days": [
+    6,
+    41
+   ],
+   "factor": {
+    "kind": "always"
+   },
+   "effect": {
+    "equipment": [
+     "CNC-02"
+    ],
+    "modes": [
+     "CNC.fixture",
+     "CNC.quality"
+    ],
+    "multiplier": 4
+   },
+   "visibility": "mixed",
+   "clues": {
+    "prob": 0.6,
+    "phrases": [
+     "定位销那里晃得厉害",
+     "工件夹上去有点松动",
+     "销子摸着有台阶"
+    ]
+   },
+   "leak_terms": [
+    "磨损导致",
+    "定位销坏了"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-pin",
+   "label": "更换 2 号加工中心夹具定位销并加入月度点检",
+   "kind": "component",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.0
+  },
+  {
+   "fix_id": "fx-hyd",
+   "label": "2 号加工中心液压站换油",
+   "kind": "maintenance",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "今天刀具到货了",
+   "班长说下午开会",
+   "隔壁在搬设备"
+  ]
+ }
+}

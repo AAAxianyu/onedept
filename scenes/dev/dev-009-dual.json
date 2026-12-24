@@ -1,0 +1,231 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-009-dual",
+ "title": "开发场景（合成）：双根因——2 号注塑机保压时间改动后质量异常；焊接线湿度高时保护气与焊枪故障",
+ "days": 42,
+ "seed": 1009,
+ "signal_strength": "medium",
+ "tags": [
+  "开发场景",
+  "双根因",
+  "结构化可见"
+ ],
+ "streams": [
+  {
+   "stream_id": "im2-hold",
+   "kind": "param_change",
+   "assets": [
+    "IM-02"
+   ],
+   "label": "工艺参数调整",
+   "days": [
+    0,
+    41
+   ],
+   "schedule": [
+    {
+     "day": 8,
+     "shift": "A",
+     "minute": 90,
+     "attrs": {
+      "from": "6.5s",
+      "to": "4.8s"
+     }
+    }
+   ],
+   "component": "IM.hold_time",
+   "logged": true
+  },
+  {
+   "stream_id": "im-other",
+   "kind": "param_change",
+   "assets": [
+    "IM-03"
+   ],
+   "label": "工艺参数调整",
+   "days": [
+    0,
+    41
+   ],
+   "schedule": [
+    {
+     "day": 15,
+     "shift": "B",
+     "minute": 60,
+     "attrs": {
+      "from": "60",
+      "to": "65"
+     }
+    }
+   ],
+   "component": "IM.mold_temp",
+   "logged": true
+  }
+ ],
+ "ambient": [
+  {
+   "variable": "humidity",
+   "start": 66,
+   "trend_per_day": 0.4,
+   "shift_offsets": {
+    "A": -2,
+    "B": 0,
+    "C": 8
+   },
+   "noise": 4,
+   "logged": true
+  },
+  {
+   "variable": "temperature",
+   "start": 12,
+   "trend_per_day": 0.05,
+   "shift_offsets": {
+    "A": 3,
+    "B": 2,
+    "C": -3
+   },
+   "noise": 1.5,
+   "logged": true
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "保压时间缩短后缩痕与粘模增多",
+   "answer": {
+    "type": "process_change",
+    "key": "IM.hold_time",
+    "aliases": [
+     "保压时间"
+    ],
+    "scope": {
+     "equipment": [
+      "IM-02"
+     ],
+     "fault_categories": [
+      "quality",
+      "tooling"
+     ]
+    }
+   },
+   "active_days": [
+    8,
+    41
+   ],
+   "factor": {
+    "kind": "after_event",
+    "stream": "im2-hold",
+    "within_minutes": 129600,
+    "same_asset": true
+   },
+   "effect": {
+    "equipment": [
+     "IM-02"
+    ],
+    "modes": [
+     "IM.quality",
+     "IM.mold"
+    ],
+    "multiplier": 9
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "保压时间太短",
+    "保压不够"
+   ]
+  },
+  {
+   "rc_id": "rc2",
+   "summary": "湿度高时焊丝与保护气路受潮，气孔与送丝卡滞增多",
+   "answer": {
+    "type": "environment",
+    "key": "humidity",
+    "aliases": [
+     "湿度"
+    ],
+    "scope": {
+     "equipment": [
+      "L4"
+     ],
+     "fault_categories": [
+      "pneumatic",
+      "tooling",
+      "quality"
+     ]
+    }
+   },
+   "active_days": [
+    0,
+    41
+   ],
+   "factor": {
+    "kind": "ambient",
+    "variable": "humidity",
+    "above": 72
+   },
+   "effect": {
+    "equipment": [
+     "L4"
+    ],
+    "modes": [
+     "WR.gas",
+     "WR.torch",
+     "WR.quality"
+    ],
+    "multiplier": 6
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "受潮导致",
+    "湿度太高"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-hold",
+   "label": "2 号注塑机保压时间恢复到 6.5 秒",
+   "kind": "process",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.0
+  },
+  {
+   "fix_id": "fx-dehum",
+   "label": "焊接区加除湿机，焊丝入烘箱保存",
+   "kind": "utility",
+   "correct": true,
+   "targets": [
+    "rc2"
+   ],
+   "residual": 0.2
+  },
+  {
+   "fix_id": "fx-torch",
+   "label": "两台焊接机器人更换焊枪",
+   "kind": "component",
+   "correct": false,
+   "side_effect": {
+    "equipment": [
+     "L4"
+    ],
+    "modes": [
+     "WR.torch"
+    ],
+    "factor": 0.9
+   }
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "今天来了参观的客户",
+   "这两天有点潮",
+   "仓库说下周盘点"
+  ]
+ }
+}

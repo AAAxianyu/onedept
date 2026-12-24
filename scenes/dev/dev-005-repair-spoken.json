@@ -1,0 +1,123 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-005-repair-spoken",
+ "title": "开发场景（合成）：某位维修人修过的加工中心容易再坏（维修人不记录）",
+ "days": 42,
+ "seed": 1005,
+ "signal_strength": "strong",
+ "tags": [
+  "开发场景",
+  "仅口语",
+  "维修引入"
+ ],
+ "roster": {
+  "repairer_logged": false,
+  "overrides": [
+   {
+    "role": "technician",
+    "code": "MT02",
+    "shifts": [
+     "A",
+     "B"
+    ],
+    "days": [
+     5,
+     41
+    ]
+   }
+  ]
+ },
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "维修人复装夹具与主轴附件时力矩不到位，修后短期内易复发",
+   "answer": {
+    "type": "maintenance_induced",
+    "key": "MT02",
+    "aliases": [
+     "小何",
+     "何师傅"
+    ],
+    "scope": {
+     "equipment": [
+      "L3"
+     ],
+     "fault_categories": [
+      "mechanical",
+      "hydraulic"
+     ]
+    }
+   },
+   "active_days": [
+    5,
+    41
+   ],
+   "factor": {
+    "kind": "technician_recent_repair",
+    "technician": "MT02",
+    "within_hours": 96
+   },
+   "effect": {
+    "equipment": [
+     "L3"
+    ],
+    "modes": [
+     "CNC.spindle",
+     "CNC.fixture",
+     "CNC.coolant"
+    ],
+    "multiplier": 8
+   },
+   "visibility": "spoken_only",
+   "clues": {
+    "prob": 0.5,
+    "phrases": [
+     "何师傅前两天刚弄过这台",
+     "上回小何修完就一直不太对劲",
+     "小何昨天才来拧过"
+    ]
+   },
+   "leak_terms": [
+    "力矩不到位",
+    "没装好"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-torque",
+   "label": "维修复装统一用力矩扳手并由第二人复核",
+   "kind": "maintenance",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.1
+  },
+  {
+   "fix_id": "fx-spindle",
+   "label": "更换 3 台加工中心主轴轴承",
+   "kind": "component",
+   "correct": false,
+   "side_effect": {
+    "equipment": [
+     "L3"
+    ],
+    "modes": [
+     "CNC.spindle"
+    ],
+    "factor": 0.9
+   }
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "老许今天休假",
+   "今天来了两个新学徒",
+   "车间广播在放通知"
+  ]
+ }
+}

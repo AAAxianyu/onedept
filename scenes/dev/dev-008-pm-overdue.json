@@ -1,0 +1,104 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-008-pm-overdue",
+ "title": "开发场景（合成）：冲压机润滑间隔偏长，保养后期润滑与滑块故障多",
+ "days": 42,
+ "seed": 1008,
+ "signal_strength": "strong",
+ "tags": [
+  "开发场景",
+  "结构化可见",
+  "保养周期"
+ ],
+ "streams": [
+  {
+   "stream_id": "pr-lube",
+   "kind": "pm_service",
+   "assets": [
+    "L2"
+   ],
+   "label": "润滑保养",
+   "days": [
+    0,
+    41
+   ],
+   "interval_days": 10,
+   "component": "lube",
+   "logged": true
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "润滑周期 10 天过长，6 天后油膜不足",
+   "answer": {
+    "type": "maintenance_interval",
+    "key": "PR.lube",
+    "aliases": [
+     "润滑周期"
+    ],
+    "scope": {
+     "equipment": [
+      "L2"
+     ],
+     "fault_categories": [
+      "lubrication",
+      "mechanical"
+     ]
+    }
+   },
+   "active_days": [
+    0,
+    41
+   ],
+   "factor": {
+    "kind": "service_overdue",
+    "stream": "pr-lube",
+    "days_above": 5
+   },
+   "effect": {
+    "equipment": [
+     "L2"
+    ],
+    "modes": [
+     "PR.lube",
+     "PR.slide"
+    ],
+    "multiplier": 14
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "周期太长",
+    "润滑不够"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-lube-6d",
+   "label": "冲压机润滑周期改为 6 天",
+   "kind": "maintenance",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.1
+  },
+  {
+   "fix_id": "fx-oil-brand",
+   "label": "换一个牌子的润滑油",
+   "kind": "material",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "今天模具库在盘点",
+   "班长说下午开会",
+   "下雨了路上堵"
+  ]
+ }
+}

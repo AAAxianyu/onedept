@@ -1,0 +1,156 @@
+{
+ "schema_version": "scene/1",
+ "synthetic": true,
+ "factory": "demo-yc-autoparts-v1",
+ "start_date": "2027-01-04",
+ "scene_id": "dev-004-operator-press",
+ "title": "开发场景（合成）：冲压线某位顶班操作人当班时模具与送料故障多",
+ "days": 42,
+ "seed": 1004,
+ "signal_strength": "strong",
+ "tags": [
+  "开发场景",
+  "结构化可见",
+  "操作人",
+  "轮班"
+ ],
+ "roster": {
+  "overrides": [
+   {
+    "role": "operator",
+    "code": "OP16",
+    "equipment": [
+     "L2"
+    ],
+    "shifts": [
+     "B"
+    ],
+    "days": [
+     7,
+     20
+    ]
+   },
+   {
+    "role": "operator",
+    "code": "OP16",
+    "equipment": [
+     "L2"
+    ],
+    "shifts": [
+     "A"
+    ],
+    "days": [
+     21,
+     34
+    ]
+   },
+   {
+    "role": "operator",
+    "code": "OP16",
+    "equipment": [
+     "L2"
+    ],
+    "shifts": [
+     "C"
+    ],
+    "days": [
+     35,
+     41
+    ]
+   }
+  ]
+ },
+ "streams": [
+  {
+   "stream_id": "pr-co",
+   "kind": "changeover",
+   "assets": [
+    "L2"
+   ],
+   "label": "换模",
+   "days": [
+    0,
+    41
+   ],
+   "rate": {
+    "per_hour": {
+     "A": 0.02,
+     "B": 0.02,
+     "C": 0.01
+    }
+   },
+   "logged": true
+  }
+ ],
+ "root_causes": [
+  {
+   "rc_id": "rc1",
+   "summary": "顶班操作人送料对位习惯不规范，模具与送料机易卡",
+   "answer": {
+    "type": "operator",
+    "key": "OP16",
+    "aliases": [
+     "老沈"
+    ],
+    "scope": {
+     "equipment": [
+      "L2"
+     ],
+     "fault_categories": [
+      "tooling",
+      "mechanical"
+     ]
+    }
+   },
+   "active_days": [
+    7,
+    41
+   ],
+   "factor": {
+    "kind": "operator_on_duty",
+    "operator": "OP16"
+   },
+   "effect": {
+    "equipment": [
+     "L2"
+    ],
+    "modes": [
+     "PR.die",
+     "PR.feeder",
+     "PR.quality"
+    ],
+    "multiplier": 5
+   },
+   "visibility": "structured",
+   "leak_terms": [
+    "操作不规范",
+    "老沈操作"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "fix_id": "fx-train",
+   "label": "对顶班操作人做送料对位培训并跟岗一周",
+   "kind": "training",
+   "correct": true,
+   "targets": [
+    "rc1"
+   ],
+   "residual": 0.2
+  },
+  {
+   "fix_id": "fx-die-polish",
+   "label": "冲压模具全部抛光一遍",
+   "kind": "maintenance",
+   "correct": false
+  }
+ ],
+ "report_style": {
+  "distractors": [
+   "今天原材料到得晚",
+   "班长说下午开会",
+   "叉车电瓶没电了"
+  ]
+ }
+}

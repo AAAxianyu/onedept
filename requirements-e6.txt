@@ -1,0 +1,1 @@
+playwright==1.66.0   # 只给 E6 排练用；浏览器用本机 ~/Library/Caches/ms-playwright 已有的 chromium-headless-shell v1259

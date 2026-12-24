@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一人设备部 · 车间时间机器</title>
+<link rel="stylesheet" href="/static/tm/tm.css">
+</head>
+<body>
+<div id="top">
+  <div id="brand">一人设备部<small>车间时间机器</small></div>
+  <div id="clock"><div id="dayNum">第 <b>0</b> 天</div><div id="dateTxt"></div></div>
+  <div id="ctrls"><button data-sp="1" class="on">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button></div>
+  <div id="badge">回放</div>
+  <div id="rail"><div id="railFill"></div></div>
+</div>
+
+<div id="main">
+  <div id="left">
+    <div id="board" class="panel">
+      <div class="ptitle">线索板 · 每个点是一张异常单（口语上报，系统抽取成单）</div>
+      <div id="legend"><span><i style="background:#5fd4f2"></i>异常单</span><span><i style="background:transparent;border:2px solid #fff"></i>带口语线索</span>
+        <span><i style="background:#ff5d5d;border-radius:2px"></i>事件记录</span><span><i style="background:#f5a524"></i>侦探引用的证据</span></div>
+      <svg id="boardSvg"></svg>
+    </div>
+    <div id="strip">
+      <div id="nightBox" class="panel"><div class="ptitle">每晚 23:30 · 侦探提了什么</div><svg id="nightSvg" width="100%" height="70%"></svg></div>
+      <div id="effectBox" class="panel"><div class="ptitle" id="effTitle">整改效果 · 选整改后显示</div><div id="effBody" class="empty">还没有整改</div></div>
+    </div>
+  </div>
+  <div id="right">
+    <div id="hidden" class="panel">
+      <div class="card" id="hidCard"><div class="inner"><div class="back"></div><div class="face" id="hidFace"></div></div></div>
+      <div id="hiddenTxt"><div class="h1" id="hidH1">评委藏的原因 · 牌面朝下</div><div class="h2" id="hidH2"></div><div class="verdict" id="hidV"></div></div>
+    </div>
+    <div id="det" class="panel">
+      <div id="detHead"><span class="t">侦探</span><span class="s" id="detSub">每晚最多 3 条 · 代码算事实、模型提假设、代码校验引用</span></div>
+      <div id="detList"><div class="empty">等第一晚……</div></div>
+    </div>
+    <div id="base" class="panel">
+      <div class="ptitle">同屏基线 · 同一份记录</div>
+      <div class="brow"><div class="nm">B1<small>14 天计数透视</small></div><div class="tx" id="b1tx">—</div><div class="first" id="b1f"></div></div>
+      <div class="brow"><div class="nm">B2<small>全部记录贴给模型</small></div><div class="tx" id="b2tx">—</div><div class="first" id="b2f"></div></div>
+      <div class="brow"><div class="nm">B3<small>关掉模型只用统计</small></div><div class="tx" id="b3tx">—</div><div class="first" id="b3f"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="bottom">
+  <button class="ghost" id="btnPlay">⏸ 暂停</button>
+  <div id="hint">选一张牌开始</div>
+  <button class="ghost" id="btnSum" disabled>月度小结</button>
+  <button class="big" id="btnNext" disabled>翻牌核对</button>
+</div>
+
+<div id="intro">
+  <h1>评委藏一个原因，<em id="whoFind"></em></h1>
+  <div class="sub">选一张牌（牌面朝下）。每张牌是一座模拟车间，里面埋了一个让设备反复出毛病的原因——或者什么也没埋。</div>
+  <div id="fan"></div>
+  <div id="shop"></div>
+  <div id="shopLbl"></div>
+  <div id="introClock"></div>
+</div>
+
+<div id="stage2" class="hidden">
+  <h2>你来选整改</h2>
+  <div class="sub" id="s2sub">两条都像是对的。选一条，时间快进三周以上，看同类故障有没有降下来。</div>
+  <div id="fixRow"></div>
+</div>
+
+<div id="sumPanel" class="hidden"></div>
+<div id="freeze"><div id="fz"></div></div>
+<div id="modal" class="hidden"><div id="mbox"></div></div>
+<div id="mockRibbon" class="hidden">MOCK 演示 · 数字不作材料</div>
+<svg id="wires" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30"></svg>
+<script src="/static/tm/tm.js"></script>
+</body>
+</html>

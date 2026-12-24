@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>一人设备部 · 车间时间线（M1 控制台）</title>
+<style>body{font-family:-apple-system,"PingFang SC",sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:20px}.note{color:#a15c00;font-size:13px}textarea{width:100%;height:60px}table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}.hi{color:#c00;font-weight:600}
+#voice{margin:8px 0;font-size:14px}#voice button,#voice label{margin-right:10px}.tag{font-size:11px;color:#245;background:#e6eef8;border-radius:3px;padding:0 4px}</style></head>
+<body><h1>一人设备部 · 车间时间线 <small>（M1 控制台，时间机器单页在 M3）</small></h1>
+<p class="note" id="prov"></p>
+<form id="f"><textarea id="t" placeholder="口述或打字：比如「3号注塑机液压漏油，停了」"></textarea>
+上报人 <input id="r" value="OP01" size="6"> <button>上报</button></form>
+<!-- 语音上报（D-027、Q-047）：录音按钮只在安全上下文（localhost 或 https）出现；选择音频文件任何情况下都在 -->
+<div id="voice">语音上报：
+<button type="button" id="rec" hidden>● 录音</button>
+<label>选择音频文件 <input type="file" id="af" accept="audio/*" capture></label>
+<span class="note" id="vhint"></span></div>
+<p id="q"></p><h2>异常单</h2><table id="tb"><thead><tr><th>编号</th><th>时间</th><th>设备</th><th>部件</th><th>大类</th><th>紧急度</th><th>原文</th></tr></thead><tbody></tbody></table>
+<script>
+const $=s=>document.querySelector(s);let draft=null;
+async function j(u,o){const r=await fetch(u,o);let d={};try{d=await r.json()}catch(_){}
+ if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:('HTTP '+r.status));return d}
+// 纯函数（测试直接调用）：能否在本页录音；按浏览器支持挑录音格式与上传用的扩展名
+function canRecord(w){return !!(w&&w.isSecureContext&&typeof w.MediaRecorder==='function'&&w.navigator&&w.navigator.mediaDevices
+ &&typeof w.navigator.mediaDevices.getUserMedia==='function')}
+const REC_TYPES=[['audio/webm;codecs=opus','webm'],['audio/webm','webm'],['audio/mp4;codecs=mp4a.40.2','m4a'],['audio/mp4','m4a'],
+ ['audio/ogg;codecs=opus','ogg']];
+function pickRecording(isSupported){for(const [m,e] of REC_TYPES){try{if(isSupported(m))return{mimeType:m,ext:e}}catch(_){}}return{mimeType:'',ext:''}}
+function extFor(mime){mime=(mime||'').toLowerCase();if(mime.includes('webm'))return'webm';if(mime.includes('mp4')||mime.includes('aac'))return'm4a';
+ if(mime.includes('ogg'))return'ogg';if(mime.includes('wav'))return'wav';if(mime.includes('mpeg'))return'mp3';return''}
+window.__voice={last:null};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+async function load(){const h=await j('/api/health');$('#prov').textContent=(h.badge?h.badge+' · ':'')+h.platform_note;
+ if(h.provider==='offline'){$('#rec').hidden=true;$('#af').disabled=true;$('#vhint').textContent='统计模式：语音上报不可用，请用文字上报。'}
+ const ts=await j('/api/tickets');$('#tb tbody').innerHTML=ts.reverse().map(t=>`<tr><td>${t.id}</td><td>${t.reported_at.slice(5,16)}</td><td>${t.equipment||'待补充'}</td><td>${t.component||''}</td><td>${t.fault_category||''}</td><td class="${t.urgency=='high'?'hi':''}">${t.urgency}${t.safety_hit?'（安全）':''}</td><td>${t.source=='voice'?'<span class="tag">语音转写</span> ':''}${esc(t.text)}</td></tr>`).join('')}
+function show(d,voice){const v=voice?'（语音转写：「'+voice+'」）':'';
+ if(d.status=='need_followup'){draft=d.draft_id;$('#q').textContent='追问：'+d.question+v;$('#t').focus()}
+ else{draft=null;$('#q').textContent='已建单 '+d.ticket.id+v}}
+function fail(msg){$('#q').textContent='出错：'+msg;$('#t').focus()}
+function busy(b){$('#rec').disabled=b;$('#af').disabled=b}
+$('#f').onsubmit=async e=>{e.preventDefault();try{let d;
+ if(draft){d=await j(`/api/reports/${draft}/answer`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({answer:$('#t').value})});draft=null}
+ else{d=await j('/api/reports',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:$('#t').value,reporter:$('#r').value||null})})}
+ show(d,null);$('#t').value='';load()}catch(err){$('#q').textContent='出错：'+err.message}};
+async function sendAudio(blob,name){
+ window.__voice.last={name,type:blob.type||'',size:blob.size};
+ if(!blob.size){fail('没有录到声音，请改用文字上报');return}
+ if(blob.size>10*1024*1024){fail('音频超过 10 MB，请改用文字上报');return}
+ busy(true);$('#q').textContent='转写中…';
+ const fd=new FormData();fd.append('file',blob,name);if($('#r').value)fd.append('reporter',$('#r').value);
+ try{const d=await j('/api/reports/audio',{method:'POST',body:fd});show(d,d.transcript);load()}catch(err){fail(err.message)}finally{busy(false)}}
+$('#af').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)sendAudio(f,f.name||'audio')};
+let rec=null,recTimer=null;
+async function toggleRec(){
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(err){fail('拿不到麦克风（'+err.name+'），请改用文字上报');return}
+ const pick=pickRecording(t=>MediaRecorder.isTypeSupported(t));const chunks=[];
+ rec=new MediaRecorder(stream,pick.mimeType?{mimeType:pick.mimeType}:undefined);
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{clearInterval(recTimer);stream.getTracks().forEach(t=>t.stop());
+  const type=rec.mimeType||pick.mimeType||'';const ext=pick.ext||extFor(type);rec=null;$('#rec').textContent='● 录音';
+  sendAudio(new Blob(chunks,{type}),'voice'+(ext?'.'+ext:''))};
+ rec.start();const t0=Date.now();$('#rec').textContent='■ 停止并上报';$('#q').textContent='录音中…说完点「停止并上报」';
+ recTimer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#q').textContent=`录音中 ${s} 秒…说完点「停止并上报」`;
+  if(s>=60&&rec&&rec.state==='recording')rec.stop()},500)}
+$('#rec').onclick=toggleRec;
+if(canRecord(window))$('#rec').hidden=false;
+else $('#vhint').textContent='本页不是 localhost 或 https，浏览器不允许录音；可以选择录好的音频文件。';
+load();
+</script></body></html>
